@@ -13,13 +13,17 @@ Linux privesc is mostly about **thorough enumeration first, exploitation second*
 - Kernel exploits (Dirty COW, Dirty Pipe, netfilter CVEs) and sudo/polkit CVEs (Baron Samedit, Pwnkit) are "weaponized" 1-day bugs: identify version, find PoC, compile, run with caution (can crash the box).
 
 ## Tools & Commands
+### Kernel / OS
+
 ```
-# --- Kernel / OS ---
 uname -a
 cat /etc/lsb-release /etc/os-release
 lscpu
+```
 
-# --- Users / environment ---
+### Users / environment
+
+```
 whoami; id; hostname; ip a
 sudo -l
 env | grep PATH ; echo $PATH
@@ -28,45 +32,69 @@ getent group sudo
 lastlog
 w
 history
+```
 
-# --- Processes / services ---
+### Processes / services
+
+```
 ps aux | grep root
 find /proc -name cmdline -exec cat {} \; 2>/dev/null | tr " " "\n"
 netstat -rn ; route ; arp -a
 apt list --installed
 ./pspy64 -pf -i 1000
+```
 
-# --- Credential hunting ---
+### Credential hunting
+
+```
 grep 'DB_USER\|DB_PASSWORD' wp-config.php
 find / ! -path "*/proc/*" -iname "*config*" -type f 2>/dev/null
 ls ~/.ssh ; cat ~/.ssh/known_hosts
 find / -type f \( -name "*_hist" -o -name "*_history" \) -exec ls -l {} \; 2>/dev/null
+```
 
-# --- SUID / SGID / capabilities ---
+### SUID / SGID / capabilities
+
+```
 find / -user root -perm -4000 -exec ls -ldb {} \; 2>/dev/null
 find / -user root -perm -6000 -exec ls -ldb {} \; 2>/dev/null
 find /usr/bin /usr/sbin /usr/local/bin /usr/local/sbin -type f -exec getcap {} \;
 sudo setcap cap_net_bind_service=+ep /usr/bin/vim.basic
+```
 
-# --- Writable files / cron ---
+### Writable files / cron
+
+```
 find / -path /proc -prune -o -type f -perm -o+w -print 2>/dev/null
 ls -la /etc/cron.daily/ /etc/cron.d/
+```
 
-# --- Shared libraries ---
+### Shared libraries
+
+```
 ldd /bin/ls
 readelf -d payroll | grep PATH
 gcc -fPIC -shared -o /development/libshared.so src.c
+```
 
-# --- GTFOBins cross-check ---
+### GTFOBins cross-check
+
+```
 for i in $(curl -s https://gtfobins.org/api.json | jq -r '.executables | keys[]'); do
   if grep -q "$i" installed_pkgs.list; then echo "Check GTFO: $i"; fi
 done
+```
 
-# --- NFS ---
+### NFS
+
+```
 showmount -e <target>
 cat /etc/exports        # look for no_root_squash
+```
 
-# --- Kernel exploit hunt ---
+### Kernel exploit hunt
+
+```
 searchsploit <kernel version>
 ```
 

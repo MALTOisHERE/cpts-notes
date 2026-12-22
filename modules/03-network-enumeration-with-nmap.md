@@ -39,11 +39,15 @@ On the **same subnet**, Nmap's `-sn` (ping sweep) actually uses **ARP** requests
 ## Tools & Commands
 Official module cheatsheet, plus common flags (noted where inferred from standard Nmap docs because the cheatsheet UI truncated the flag label):
 
-```
 ### Target specification
+
+```
 nmap 10.10.10.0/24                        # scan a network range
+```
 
 ### Host discovery / ping scans
+
+```
 nmap -sn <target>                         # disable port scan, ping sweep only
 nmap -Pn <target>                         # disable host discovery (skip ping), assume host is up
 nmap -PE <target>                         # ICMP Echo Request ping scan
@@ -52,43 +56,61 @@ nmap --reason <target>                    # show why Nmap concluded a given port
 nmap --disable-arp-ping <target>          # disable ARP ping requests (local-subnet scans)
 nmap --dns-server <ns> <target>           # use a specific DNS server for resolution
 nmap -n <target>                          # disable DNS resolution entirely (standard flag, speeds up scans)
+```
 
 ### Port selection
+
+```
 nmap --top-ports=<num> <target>           # scan the N most common ports
 nmap -p- <target>                         # scan all 65535 ports
 nmap -p22-110 <target>                    # scan a port range
 nmap -p22,25 <target>                     # scan specific ports
 nmap -F <target>                          # fast scan, top 100 ports
+```
 
 ### Scan types
+
+```
 nmap -sS <target>                         # TCP SYN ("half-open") scan -- default if run as root
 nmap -sT <target>                         # TCP connect scan -- default if not root
 nmap -sA <target>                         # TCP ACK scan -- used to map firewall filtering
 nmap -sU <target>                         # UDP scan
+```
 
 ### Service / version / script detection
+
+```
 nmap -sV <target>                         # service/version detection
 nmap -sC <target>                         # run default NSE scripts
 nmap --script <script> <target>           # run specific NSE script(s), comma-separated or glob
 nmap -O <target>                          # OS detection
 nmap -A <target>                          # OS detection + version detection + script scan + traceroute
 locate scripts/<name>                     # find available NSE scripts by keyword
+```
 
 ### Evasion / spoofing
+
+```
 nmap -D RND:5 <target>                    # use 5 random decoy IPs
 nmap -e <iface> <target>                  # specify network interface
 nmap -S 10.10.10.200 <target>             # spoof source IP
 nmap -g <port> <target>                   # (or --source-port) spoof source port
 nmap -f <target>                          # fragment packets (standard evasion flag)
 nmap --mtu <size> <target>                # set custom MTU for fragmentation
+```
 
 ### Output
+
+```
 nmap -oA filename <target>                # all formats
 nmap -oN filename <target>                # normal format
 nmap -oG filename <target>                # grepable format
 nmap -oX filename <target>                # XML format
+```
 
 ### Performance / timing
+
+```
 nmap --max-retries <num> <target>
 nmap --stats-every=5s <target>
 nmap -v / -vv <target>                    # verbose / very verbose
@@ -96,8 +118,11 @@ nmap --initial-rtt-timeout 50ms <target>
 nmap --max-rtt-timeout 100ms <target>
 nmap --min-rate 300 <target>              # min packets sent per second
 nmap -T<0-5> <target>                     # timing template, 0=paranoid .. 5=insane
+```
 
 ### Common full-scan combo used throughout the path
+
+```
 nmap -sC -sV -oA nmap/initial <target>                 # quick default scripts + versions, saved to file
 nmap -p- --min-rate=1000 -T4 <target>                  # fast full port scan first, then target found ports with -sC -sV
 ```

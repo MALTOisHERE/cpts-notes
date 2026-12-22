@@ -22,6 +22,22 @@ const GROUPS = [
   { name: "Reporting & Capstone", items: ["27", "28"] },
 ];
 
+// Small line icons (no external icon set / CDN), one per sidebar group.
+const GROUP_ICON_PATHS = {
+  "Fundamentals": '<circle cx="8" cy="8" r="6"/><path d="M10.2 5.8 8.8 8.8 5.8 10.2 7.2 7.2z"/>',
+  "Information Gathering": '<circle cx="6.8" cy="6.8" r="4.3"/><path d="M10 10l3.2 3.2"/>',
+  "Tooling & Infrastructure": '<rect x="1.5" y="2.5" width="13" height="11" rx="1.6"/><path d="M4 6.3 6.4 8 4 9.7M8.2 10h3.3"/>',
+  "Active Directory": '<rect x="2" y="2.2" width="12" height="3.8" rx="1"/><rect x="2" y="10" width="12" height="3.8" rx="1"/><circle cx="4.3" cy="4.1" r="0.6" fill="currentColor" stroke="none"/><circle cx="4.3" cy="11.9" r="0.6" fill="currentColor" stroke="none"/>',
+  "Web Application Attacks": '<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2.2 2 9.8 0 12c-2-2.2-2-9.8 0-12z"/>',
+  "Privilege Escalation": '<circle cx="5.2" cy="8" r="2.6"/><path d="M7.6 8h5.9M11.3 8v1.8M13.1 8v1.8"/>',
+  "Reporting & Capstone": '<path d="M4 13.5V2.3h6.2L13 5.1v8.4a0.6 0.6 0 0 1-0.6.6H4.6a0.6 0.6 0 0 1-.6-.6z"/><path d="M10.2 2.3v2.8H13"/>',
+};
+function groupIcon(name) {
+  const paths = GROUP_ICON_PATHS[name] || "";
+  return `<svg class="group-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+}
+const HOME_ICON = '<svg class="nav-home-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.3 8 2.6l6 4.7"/><path d="M3.4 6.3V13.1h9.2V6.3"/></svg>';
+
 const TITLES = {
   "01": "Penetration Testing Process",
   "02": "Getting Started",
@@ -101,13 +117,13 @@ function navHtml(activeId, prefix) {
       .map((id) => {
         const file = FILES[id].replace(/\.md$/, ".html");
         const active = activeId === id ? " active" : "";
-        return `<a class="nav-item${active}" href="${prefix}modules/${file}"><span class="nav-num">${id}</span><span>${TITLES[id]}</span></a>`;
+        return `<a class="nav-item${active}" href="${prefix}modules/${file}" title="${TITLES[id]}"><span class="nav-num">${id}</span><span class="nav-title">${TITLES[id]}</span></a>`;
       })
       .join("");
-    return `<div class="group"><div class="group-label">${g.name}</div>${links}</div>`;
+    return `<div class="group"><div class="group-label">${groupIcon(g.name)}<span>${g.name}</span></div>${links}</div>`;
   }).join("");
   const homeActive = activeId === "index" ? " active" : "";
-  return `<a class="nav-home${homeActive}" href="${prefix}index.html">Path overview</a>${groups}`;
+  return `<a class="nav-home${homeActive}" href="${prefix}index.html">${HOME_ICON}<span>Path overview</span></a>${groups}`;
 }
 
 function neighborsOf(id) {

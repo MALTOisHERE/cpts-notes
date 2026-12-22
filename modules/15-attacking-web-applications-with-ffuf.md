@@ -18,45 +18,79 @@ Covers `ffuf` (Fuzz Faster U Fool), the standard fast web fuzzer, and its many f
 ## Tools & Commands
 Official module cheatsheet, reproduced in full for exam reference:
 
-```
 ### Ffuf core usage
+
+```
 ffuf -h
+```
 
 ### Directory fuzzing
+
+```
 ffuf -w wordlist.txt:FUZZ -u http://SERVER_IP:PORT/FUZZ
 ffuf -w wordlist.txt:FUZZ -u http://SERVER_IP:PORT/FUZZ -ic                 # -ic = ignore wordlist's own comment lines (e.g. directory-list-2.3's copyright header)
+```
 
 ### Extension fuzzing (identify backend language via a near-universal file, e.g. index.*)
+
+```
 ffuf -w wordlist.txt:FUZZ -u http://SERVER_IP:PORT/indexFUZZ
+```
 
 ### Page fuzzing
+
+```
 ffuf -w wordlist.txt:FUZZ -u http://SERVER_IP:PORT/blog/FUZZ.php
+```
 
 ### Recursive fuzzing
+
+```
 ffuf -w wordlist.txt:FUZZ -u http://SERVER_IP:PORT/FUZZ -recursion -recursion-depth 1 -e .php -v
+```
 
 ### Sub-domain fuzzing
+
+```
 ffuf -w wordlist.txt:FUZZ -u https://FUZZ.hackthebox.eu/
+```
 
 ### VHost fuzzing (Host header, not URL)
+
+```
 ffuf -w wordlist.txt:FUZZ -u http://academy.htb:PORT/ -H 'Host: FUZZ.academy.htb' -fs xxx   # -fs filters out the default vhost's response size
+```
 
 ### Parameter fuzzing - GET
+
+```
 ffuf -w wordlist.txt:FUZZ -u http://admin.academy.htb:PORT/admin/admin.php?FUZZ=key -fs xxx
+```
 
 ### Parameter fuzzing - POST
+
+```
 ffuf -w wordlist.txt:FUZZ -u http://admin.academy.htb:PORT/admin/admin.php -X POST -d 'FUZZ=key' -H 'Content-Type: application/x-www-form-urlencoded' -fs xxx
+```
 
 ### Value fuzzing (fuzz a known parameter's value, e.g. sequential IDs)
+
+```
 ffuf -w ids.txt:FUZZ -u http://admin.academy.htb:PORT/admin/admin.php -X POST -d 'id=FUZZ' -H 'Content-Type: application/x-www-form-urlencoded' -fs xxx
+```
 
 ### Standard wordlists (SecLists, bundled on PwnBox/Parrot)
+
+```
 /opt/useful/seclists/Discovery/Web-Content/directory-list-2.3-small.txt     # directory/page wordlist
 /opt/useful/seclists/Discovery/Web-Content/web-extensions.txt              # extensions wordlist
 /opt/useful/seclists/Discovery/DNS/subdomains-top1million-5000.txt         # subdomain wordlist
 /opt/useful/seclists/Discovery/Web-Content/burp-parameter-names.txt        # parameter-name wordlist
+```
 
 ### Misc helpers
+
+```
 sudo sh -c 'echo "SERVER_IP academy.htb" >> /etc/hosts'          # add a DNS entry locally for vhost testing
 for i in $(seq 1 1000); do echo $i >> ids.txt; done               # generate a sequential-number wordlist for value fuzzing
 curl http://admin.academy.htb:PORT/admin/admin.php -X POST -d 'id=key' -H 'Content-Type: application/x-www-form-urlencoded'   # manually confirm a POST request before automating it with ffuf

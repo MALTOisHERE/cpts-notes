@@ -21,30 +21,43 @@ Introduces the two essential web-pentesting proxy tools: **Burp Suite** (PortSwi
 - **Extensions**: Burp's **BApp Store** (Extensions tab) lists community/official plugins sortable by popularity: e.g. Decoder Improved (adds more hash/encoding options beyond stock Decoder), Active Scan++, Autorize (authorization testing), J2EEScan, Software Vulnerability Scanner, CSP Auditor, JS Link Finder, and more; some require Jython/other runtimes first, some are Pro-only. ZAP's **Marketplace** (Manage Add-ons) offers Release/Beta/Alpha-tier add-ons; e.g. **FuzzDB Files/FuzzDB Offensive** inject ready-made attack wordlists (including an OS Command Injection list under `fuzzdb>attack>os-cmd-execution`) directly into ZAP Fuzzer's File Fuzzers payload options, handy against WAF-protected targets.
 
 ## Tools & Commands
-```
 ### Burp Suite shortcuts
+
+```
 CTRL+R           # send to Repeater
 CTRL+SHIFT+R     # go to Repeater
 CTRL+I           # send to Intruder
 CTRL+SHIFT+I     # go to Intruder
 CTRL+U           # URL encode selected text
 CTRL+SHIFT+U     # URL decode selected text
+```
 
 ### ZAP shortcuts
+
+```
 CTRL+B           # toggle intercept on/off
 CTRL+R           # go to Replacer
 CTRL+E           # go to Encode/Decode/Hash
+```
 
 ### Firefox shortcut (useful when proxying through the browser)
+
+```
 CTRL+SHIFT+R     # force refresh page (bypass cache, needed after a response-modification rule change)
+```
 
 ### Launching the tools
+
+```
 burpsuite                                   # or from the app menu / PwnBox dock
 java -jar /path/to/burpsuite.jar            # cross-platform JAR launch
 zaproxy                                     # or from the app menu
 java -jar /path/to/zap.jar
+```
 
 ### Proxying CLI tools through Burp/ZAP
+
+```
 # /etc/proxychains.conf -- comment the default line, add:
 http 127.0.0.1 8080
 proxychains -q curl http://SERVER_IP:PORT   # -q = quiet mode, suppresses proxychains' own console noise
@@ -56,20 +69,29 @@ msf6 auxiliary(scanner/http/robots_txt) > set PROXIES HTTP:127.0.0.1:8080
 msf6 auxiliary(scanner/http/robots_txt) > set RHOST SERVER_IP
 msf6 auxiliary(scanner/http/robots_txt) > set RPORT PORT
 msf6 auxiliary(scanner/http/robots_txt) > run
+```
 
 ### Burp Match and Replace example (Proxy > Proxy settings > HTTP match and replace rules)
+
+```
 # Type: Request header | Match: ^User-Agent.*$ (regex) | Replace: User-Agent: HackTheBox Agent 1.0
 # Type: Response body   | Match: type="number"  | Replace: type="text"   (literal, no regex needed)
 # Type: Response body   | Match: maxlength="3"  | Replace: maxlength="100"
+```
 
 ### Burp Intruder quick recipe (directory fuzzing, Sniper attack type)
+
+```
 # Positions: wrap target word with section markers, e.g. GET /§DIRECTORY§/ HTTP/1.1
 # Payloads: Simple List, Load /opt/useful/seclists/Discovery/Web-Content/common.txt
 # Payload Processing: Add > Skip if matches regex > ^\..*$   (skip dotfiles)
 # Settings > Grep - Match: clear list, add "200 OK", disable "Exclude HTTP headers"
 # Start Attack -> sort by the 200 OK match column or by Length/Status
+```
 
 ### ZAP Fuzzer quick recipe (same goal, unthrottled)
+
+```
 # Right-click request in History > Attack > Fuzz
 # Select "test" (or target token) in the URL, click Add -> green marker set
 # Payloads: Add > Type: File Fuzzers > pick a dirbuster wordlist

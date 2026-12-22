@@ -17,8 +17,9 @@ Soft-skill module on notetaking, evidence organization, and report writing: the 
 - Client communication cadence: start notification, stop notification (daily), immediate out-of-band notification for critical/RCE findings, and a final report review meeting.
 
 ## Tools & Commands
+### Tmux logging setup
+
 ```
-# --- Tmux logging setup ---
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 touch ~/.tmux.conf
 # ~/.tmux.conf contents:
@@ -36,12 +37,18 @@ tmux new -s setup
 # Split vertical/horiz:   prefix + Shift+% / Shift+"
 # Switch panes:           prefix + O
 # Clear pane history:     prefix + Alt+C
+```
 
-# --- Suggested engagement folder structure ---
+### Suggested engagement folder structure
+
+```
 mkdir -p ACME-IPT/{Admin,Deliverables,Evidence/{Findings,Scans/{Vuln,Service,Web,'AD Enumeration'},Notes,OSINT,Wireless,'Logging output','Misc Files'},Retest}
 tree ACME-IPT/
+```
 
-# --- Sample attack-chain commands referenced in the report walkthrough ---
+### Sample attack-chain commands referenced in the report walkthrough
+
+```
 sudo responder -I eth0 -wrfv
 hashcat -m 5600 bsmith_hash /usr/share/wordlists/rockyou.txt
 GetUserSPNs.py INLANEFREIGHT.LOCAL/bsmith -dc-ip <dc-ip> -request-user mssqlsvc
