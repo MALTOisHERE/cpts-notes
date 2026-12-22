@@ -122,8 +122,7 @@ function navHtml(activeId, prefix) {
       .join("");
     return `<div class="group"><div class="group-label">${groupIcon(g.name)}<span>${g.name}</span></div>${links}</div>`;
   }).join("");
-  const homeActive = activeId === "index" ? " active" : "";
-  return `<a class="nav-home${homeActive}" href="${prefix}index.html">${HOME_ICON}<span>Path overview</span></a>${groups}`;
+  return groups;
 }
 
 function neighborsOf(id) {
@@ -166,7 +165,10 @@ function page({ id, title, bodyHtml, prefix, crumb }) {
   <nav class="sidebar" id="sidebar" aria-label="Module navigation">
     <div class="brand">
       <h1>CPTS<span>://</span>notes</h1>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">&#9680;</button>
+      <div class="brand-actions">
+        <a class="icon-btn${id === "index" ? " active" : ""}" href="${prefix}index.html" aria-label="Path overview" title="Path overview">${HOME_ICON}</a>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">&#9680;</button>
+      </div>
     </div>
     <p class="subhead">Field notes for the HTB Certified Penetration Testing Specialist path, 28 modules, read in full and condensed.</p>
     <div class="filter-wrap">
