@@ -136,8 +136,8 @@ a{color:var(--link);}
 .reader h1{font-family:"JetBrains Mono",monospace;font-size:clamp(26px,3.4vw,34px);font-weight:700;margin:0 0 18px;text-wrap:balance;letter-spacing:-0.01em;}
 .reader h2{font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:600;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border);text-wrap:balance;}
 .reader h3{font-size:16px;font-weight:600;margin:22px 0 8px;}
-.reader p{margin:0 0 14px;max-width:80ch;}
-.reader ul, .reader ol{margin:0 0 14px;padding-left:22px;max-width:80ch;}
+.reader p{margin:0 0 14px;}
+.reader ul, .reader ol{margin:0 0 14px;padding-left:22px;}
 .reader li{margin-bottom:5px;}
 .reader li > ul, .reader li > ol{margin-top:5px;}
 .reader blockquote{margin:0 0 20px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 8px 8px 0;color:var(--text-dim);font-size:14.5px;}
