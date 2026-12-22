@@ -182,6 +182,7 @@ function page({ id, title, bodyHtml, prefix, crumb }) {
 fs.mkdirSync(path.join(OUT, "modules"), { recursive: true });
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
+fs.writeFileSync(path.join(OUT, "CNAME"), "cpts.malto.icu\n");
 fs.copyFileSync(path.join(__dirname, "style.css"), path.join(OUT, "assets", "style.css"));
 fs.copyFileSync(path.join(__dirname, "app.js"), path.join(OUT, "assets", "app.js"));
 
