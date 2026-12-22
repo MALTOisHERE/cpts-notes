@@ -1,0 +1,13 @@
+# personal progress tracking, never published
+.internal/
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+
+# build tool dependencies (reinstall with: cd tools/build-site && npm install)
+tools/build-site/node_modules/
+
+# the website: GitHub Actions rebuilds and deploys this on every push,
+# it is never hand-edited or committed
+docs/

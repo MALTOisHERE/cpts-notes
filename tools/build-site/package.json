@@ -1,0 +1,15 @@
+{
+  "name": "cpts-notes-build-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds the static CPTS Field Notes site (docs/) from README.md and modules/*.md",
+  "main": "build.js",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "marked": "9.1.6"
+  }
+}

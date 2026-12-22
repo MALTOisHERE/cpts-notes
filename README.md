@@ -1,1 +1,59 @@
-# cpts-notes
+# CPTS Field Notes
+
+Condensed, hands-on notes for every module in the Hack The Box Academy "Penetration Tester" (CPTS) certification path. Each module file was built by reading the module's full section text directly, not just the official cheatsheet, and distilling it into exam-ready notes with exact commands and syntax preserved.
+
+## How to use this
+
+Read it as a website, or browse `modules/` directly on GitHub, or clone the repo and open the files in any Markdown viewer. Every module follows the same structure: Overview, Key Concepts, Tools & Commands, Enumeration, Exploitation / Technique Walkthrough, Privilege Escalation Notes, Cheat Sheet / Quick Reference, Related HTB Machines / Labs, and Gotchas & Lessons Learned.
+
+The website is built automatically: edit a file under `modules/` (or `README.md`), commit, push. The workflow in `.github/workflows/deploy-pages.yml` rebuilds the site from the Markdown and redeploys it on every push, no local build step, nothing to regenerate or commit by hand. `docs/` is CI-only output and is gitignored; it is never edited or committed directly.
+
+One-time setup for this to work on GitHub: in the repo's Settings -> Pages, set Source to "GitHub Actions".
+
+## Modules
+
+### Fundamentals
+- [01. Penetration Testing Process](modules/01-penetration-testing-process.md)
+- [02. Getting Started](modules/02-getting-started.md)
+- [03. Network Enumeration with Nmap](modules/03-network-enumeration-with-nmap.md)
+
+### Information Gathering
+- [04. Footprinting](modules/04-footprinting.md)
+- [05. Information Gathering - Web Edition](modules/05-information-gathering-web-edition.md)
+- [06. Vulnerability Assessment](modules/06-vulnerability-assessment.md)
+
+### Tooling & Infrastructure
+- [07. File Transfers](modules/07-file-transfers.md)
+- [08. Shells & Payloads](modules/08-shells-and-payloads.md)
+- [09. Using the Metasploit Framework](modules/09-using-the-metasploit-framework.md)
+- [10. Password Attacks](modules/10-password-attacks.md)
+- [11. Attacking Common Services](modules/11-attacking-common-services.md)
+- [12. Pivoting, Tunneling, and Port Forwarding](modules/12-pivoting-tunneling-port-forwarding.md)
+
+### Active Directory
+- [13. Active Directory Enumeration & Attacks](modules/13-active-directory-enumeration-attacks.md)
+
+### Web Application Attacks
+- [14. Using Web Proxies](modules/14-using-web-proxies.md)
+- [15. Attacking Web Applications with Ffuf](modules/15-attacking-web-applications-with-ffuf.md)
+- [16. Login Brute Forcing](modules/16-login-brute-forcing.md)
+- [17. SQL Injection Fundamentals](modules/17-sql-injection-fundamentals.md)
+- [18. SQLMap Essentials](modules/18-sqlmap-essentials.md)
+- [19. Cross-Site Scripting (XSS)](modules/19-cross-site-scripting-xss.md)
+- [20. File Inclusion](modules/20-file-inclusion.md)
+- [21. File Upload Attacks](modules/21-file-upload-attacks.md)
+- [22. Command Injections](modules/22-command-injections.md)
+- [23. Web Attacks](modules/23-web-attacks.md)
+- [24. Attacking Common Applications](modules/24-attacking-common-applications.md)
+
+### Privilege Escalation
+- [25. Linux Privilege Escalation](modules/25-linux-privilege-escalation.md)
+- [26. Windows Privilege Escalation](modules/26-windows-privilege-escalation.md)
+
+### Reporting & Capstone
+- [27. Documentation & Reporting](modules/27-documentation-reporting.md)
+- [28. Attacking Enterprise Networks](modules/28-attacking-enterprise-networks.md)
+
+## Source
+
+Notes are based on the official HTB Academy module text for the CPTS path, read in full per module and rewritten in condensed form, with commands and syntax kept exact for use as exam reference.
