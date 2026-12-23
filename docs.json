@@ -9,9 +9,9 @@
   },
   "favicon": "/logo/favicon.png",
   "colors": {
-    "primary": "#4C7500",
+    "primary": "#9FEF00",
     "light": "#9FEF00",
-    "dark": "#375400"
+    "dark": "#9FEF00"
   },
   "background": {
     "color": {
