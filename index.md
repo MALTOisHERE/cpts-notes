@@ -1,0 +1,22 @@
+---
+title: "CPTS Field Notes"
+description: "Condensed, hands-on field notes for all 28 modules of the HTB Certified Penetration Testing Specialist (CPTS) path."
+---
+
+Condensed, hands-on notes for every module in the Hack The Box Academy "Penetration Tester" (CPTS) certification path. Each module file was built by reading the module's full section text directly, not just the official cheatsheet, and distilling it into exam-ready notes with exact commands and syntax preserved.
+
+## How to use this
+
+Browse the modules in the sidebar. Every module follows the same structure: Overview, Key Concepts, Tools & Commands, Enumeration, Exploitation / Technique Walkthrough, Privilege Escalation Notes, Cheat Sheet / Quick Reference, Related HTB Machines / Labs, and Gotchas & Lessons Learned.
+
+## A note on antivirus / Windows Defender
+
+These notes contain real exploit commands, payloads, and tool syntax (Mimikatz, msfvenom, reverse shells, credential-dumping one-liners, etc.) as plain text for reference. Some antivirus products flag files containing this kind of text as suspicious even though nothing here is executable. If your AV quarantines or complains about files after cloning the [source repo](https://github.com/MALTOisHERE/cpts-notes), add an exclusion for the folder you cloned it into.
+
+## Source
+
+Notes are based on the official HTB Academy module text for the CPTS path, read in full per module and rewritten in condensed form, with commands and syntax kept exact for use as exam reference.
+
+## License
+
+[MIT](https://github.com/MALTOisHERE/cpts-notes/blob/main/LICENSE)
