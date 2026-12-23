@@ -1,4 +1,7 @@
-# Active Directory Enumeration & Attacks
+---
+title: "Active Directory Enumeration & Attacks"
+description: "CPTS field notes for HTB Academy module 13, Active Directory Enumeration & Attacks: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 The core Windows-domain module of the path. Framed around a running Inlanefreight engagement: external recon → file-upload foothold → internal AD enumeration → full chain of credential-theft and misconfiguration attacks → child-domain → parent-domain escalation → cross-forest trust abuse → hardening/auditing advice → two full skills-assessment scenarios. Lab topology used throughout: INLANEFREIGHT.LOCAL (root), LOGISTICS.INLANEFREIGHT.LOCAL (child), FREIGHTLOGISTICS.LOCAL (separate forest, bidirectional trust). Attack hosts: MS01 (Windows) and ATTACK01 (Parrot Linux), toolkits at `C:\Tools` and `/opt`.

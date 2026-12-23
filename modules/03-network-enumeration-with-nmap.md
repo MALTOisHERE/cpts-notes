@@ -1,4 +1,7 @@
-# Network Enumeration with Nmap
+---
+title: "Network Enumeration with Nmap"
+description: "CPTS field notes for HTB Academy module 03, Network Enumeration with Nmap: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Teaches Nmap in depth: host discovery, port scanning (TCP/UDP, SYN/connect/ACK), service/version detection, the Nmap Scripting Engine (NSE), saving output, performance tuning, and firewall/IDS/IPS evasion techniques (decoys, fragmentation, spoofing, timing). Enumeration is framed as THE critical skill of a pentest -- tools only help if you understand what the target services actually do and why a scan result looks the way it does (e.g. a "closed" vs "filtered" port can hide an opportunity if you don't dig deeper manually).

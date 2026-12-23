@@ -1,4 +1,7 @@
-# Cross-Site Scripting (XSS)
+---
+title: "Cross-Site Scripting (XSS)"
+description: "CPTS field notes for HTB Academy module 19, Cross-Site Scripting (XSS): condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Covers Cross-Site Scripting end-to-end: what XSS is and why its risk (low direct impact + high probability = medium risk) still matters, the three classic types (Stored, Reflected, DOM-based) each demonstrated against a worked To-Do-list app, manual and automated discovery (XSStrike), escalating from harmless proof-of-concept to real attacks (website defacing, phishing/credential theft, Blind XSS detection, session hijacking/cookie theft), and a full front-end + back-end prevention section. Closes with a skills assessment chaining discovery → payload crafting → session hijacking to capture a flag.

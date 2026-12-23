@@ -1,4 +1,7 @@
-# Documentation & Reporting
+---
+title: "Documentation & Reporting"
+description: "CPTS field notes for HTB Academy module 27, Documentation & Reporting: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Soft-skill module on notetaking, evidence organization, and report writing: the deliverable the client is actually paying for. Covers: why documentation matters (3 real-world cautionary scenarios), notetaking structure and tools (Obsidian), Tmux logging, evidence/screenshot handling and redaction, folder structure for an engagement, the different types of reports/assessments, the components of a penetration test report (attack chain, executive summary, findings, appendices), how to write a single finding well, and practical reporting tips (MS Word tricks, QA process, client communication). No exploitation techniques here; this is the module that turns technical work into a usable, defensible client deliverable.

@@ -1,4 +1,7 @@
-# Getting Started
+---
+title: "Getting Started"
+description: "CPTS field notes for HTB Academy module 02, Getting Started: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 First hands-on module. Covers: infosec fundamentals (CIA triad, risk management, red/blue team), choosing/setting up a pentest distro (Parrot/Kali), staying organized (notes, tmux), connecting to HTB labs via OpenVPN, a crash course across the whole pentest lifecycle (scanning, web enum, public exploits, shells, privesc, file transfer), navigating the HTB platform, and a full guided walkthrough of the "Nibbles" machine as a first box. Ends with problem-solving tips (common pitfalls, how to ask for help).

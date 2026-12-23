@@ -1,4 +1,7 @@
-# Password Attacks
+---
+title: "Password Attacks"
+description: "CPTS field notes for HTB Academy module 10, Password Attacks: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 The largest credential-attack module in the path: authentication theory, offline hash cracking (John/Hashcat), custom wordlist/rule generation, remote service brute-forcing, Windows credential storage (SAM/LSASS/NTDS.dit/Credential Manager), Linux credential storage (shadow/opasswd), credential hunting across files/network traffic/shares, lateral movement via Pass-the-Hash/Pass-the-Ticket/Pass-the-Certificate, and password policy/manager best practices. Ends with a pivoting-based skills assessment (Credential Theft Shuffle).

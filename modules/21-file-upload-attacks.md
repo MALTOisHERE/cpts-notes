@@ -1,4 +1,7 @@
-# File Upload Attacks
+---
+title: "File Upload Attacks"
+description: "CPTS field notes for HTB Academy module 21, File Upload Attacks: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Covers exploiting file upload functionality end-to-end: identifying the back-end language, uploading a web shell for direct RCE when validation is absent or weak, and the many bypass techniques for client-side checks, extension blacklists/whitelists, and content-type/MIME-type validation. Also covers what's exploitable even when uploads are restricted to seemingly-safe types (XSS/XXE/SSRF/DoS via HTML/SVG/XML/ZIP/image files), other upload-adjacent attacks (filename injection, upload-directory disclosure, Windows-specific tricks), and closes with a full defender-side prevention section.

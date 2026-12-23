@@ -1,4 +1,7 @@
-# Web Attacks
+---
+title: "Web Attacks"
+description: "CPTS field notes for HTB Academy module 23, Web Attacks: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Covers three distinct, high-impact web vulnerability classes in depth: **HTTP Verb Tampering** (exploiting web server/app misconfiguration around which HTTP methods are checked), **Insecure Direct Object References (IDOR)** (exploiting weak/missing object-level access control, from basic enumeration through chained privilege escalation), and **XML External Entity (XXE) Injection** (exploiting unsafe XML parsing, local file disclosure, source code exfiltration, RCE, SSRF, DoS, and fully blind/OOB exfiltration). Each section progresses from detection through exploitation to a dedicated prevention section.

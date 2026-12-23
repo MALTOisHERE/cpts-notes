@@ -1,4 +1,7 @@
-# Linux Privilege Escalation
+---
+title: "Linux Privilege Escalation"
+description: "CPTS field notes for HTB Academy module 25, Linux Privilege Escalation: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Linux privesc is mostly about **thorough enumeration first, exploitation second**. Almost every path below is found by systematically checking: kernel/OS version, running services, user/group context, sudo rights, SUID/SGID binaries, cron jobs, writable files/paths, credentials lying around, and container/orchestration group memberships. Manual enumeration should always be paired with automated tools (LinPEAS, LinEnum, pspy, lynis) but understanding the manual commands is what the exam tests.

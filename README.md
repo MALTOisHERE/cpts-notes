@@ -6,9 +6,9 @@ Condensed, hands-on notes for every module in the Hack The Box Academy "Penetrat
 
 Read it as a website, or browse `modules/` directly on GitHub, or clone the repo and open the files in any Markdown viewer. Every module follows the same structure: Overview, Key Concepts, Tools & Commands, Enumeration, Exploitation / Technique Walkthrough, Privilege Escalation Notes, Cheat Sheet / Quick Reference, Related HTB Machines / Labs, and Gotchas & Lessons Learned.
 
-The website is built automatically: edit a file under `modules/` (or `README.md`), commit, push. The workflow in `.github/workflows/deploy-pages.yml` rebuilds the site from the Markdown and redeploys it on every push, no local build step, nothing to regenerate or commit by hand. `docs/` is CI-only output and is gitignored; it is never edited or committed directly.
+The website is hosted on [Mintlify](https://mintlify.com), built from `docs.json` and the Markdown files in this repo: edit a file under `modules/` (or `README.md`), commit, push, and Mintlify rebuilds and redeploys automatically. There is no local build step and nothing to regenerate or commit by hand.
 
-One-time setup for this to work on GitHub: in the repo's Settings -> Pages, set Source to "GitHub Actions".
+One-time setup for this to work: connect this repository to a Mintlify project (Mintlify dashboard -> Git Settings -> install the GitHub App, select this repo and the `main` branch), then set the custom domain in Mintlify's Site -> Publishing settings and point its DNS records at Mintlify as shown there.
 
 ## A note on antivirus / Windows Defender
 

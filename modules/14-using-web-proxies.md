@@ -1,4 +1,7 @@
-# Using Web Proxies
+---
+title: "Using Web Proxies"
+description: "CPTS field notes for HTB Academy module 14, Using Web Proxies: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Introduces the two essential web-pentesting proxy tools: **Burp Suite** (PortSwigger, industry standard, free Community edition + paid Pro) and **OWASP ZAP** (free/open-source, community-maintained); covering install/setup, intercepting and modifying requests and responses, automatic rule-based modification, the Repeater/Request Editor workflow, encoding/decoding utilities, proxying non-browser tools (proxychains, Metasploit), fuzzing (Burp Intruder / ZAP Fuzzer), and automated scanning (Burp Scanner / ZAP Scanner) plus extensions (BApp Store / Marketplace). This module is tool-mechanics focused; specific web vulnerability classes are covered in the later dedicated modules (Ffuf, SQLi, XSS, File Inclusion, etc.); the running example throughout is a simple "ping an IP" web page vulnerable to OS command injection once front-end input restrictions are bypassed.

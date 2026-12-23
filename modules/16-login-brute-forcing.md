@@ -1,4 +1,7 @@
-# Login Brute Forcing
+---
+title: "Login Brute Forcing"
+description: "CPTS field notes for HTB Academy module 16, Login Brute Forcing: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Brute forcing is trial-and-error credential guessing against an authentication mechanism. The module builds from theory (why brute forcing works, the math behind search-space size, password security fundamentals) up through practical tooling: a hand-rolled Python script against a 4-digit PIN endpoint, a dictionary-attack Python script, Hydra and Medusa for network/HTTP services, Basic HTTP Auth, custom login forms (`http-post-form`), and OSINT-driven custom wordlist/username generation (Username Anarchy + CUPP) combined with policy-aware `grep` filtering. Two skills assessments chain these together (brute-force to get a username, then brute-force again to get in).

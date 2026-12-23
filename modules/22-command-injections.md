@@ -1,4 +1,7 @@
-# Command Injections
+---
+title: "Command Injections"
+description: "CPTS field notes for HTB Academy module 22, Command Injections: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Covers OS Command Injection end-to-end: what it is and how it fits OWASP's injection taxonomy, detecting it via a basic "host checker" ping utility, the full set of command-chaining operators and how each differs, bypassing front-end-only validation via Burp, identifying and bypassing character blacklists (spaces, slashes, semicolons) and command blacklists (exact-word matching), advanced obfuscation techniques (case manipulation, reversed commands, encoded commands) for WAF evasion, automated evasion tooling (Bashfuscator, Invoke-DOSfuscation), and closes with a full prevention section. Module focuses on **direct/basic** command injection (user input goes straight into a command execution function and the output is returned): advanced topics like blind/indirect injection are deferred to the Whitebox Pentesting 101 module.

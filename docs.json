@@ -1,0 +1,84 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "CPTS Field Notes",
+  "description": "Condensed, hands-on field notes for all 28 modules of the HTB Certified Penetration Testing Specialist (CPTS) path.",
+  "colors": {
+    "primary": "#1f6f5c",
+    "light": "#5fcab8",
+    "dark": "#1f6f5c"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Overview",
+        "pages": [
+          "README"
+        ]
+      },
+      {
+        "group": "Fundamentals",
+        "pages": [
+          "modules/01-penetration-testing-process",
+          "modules/02-getting-started",
+          "modules/03-network-enumeration-with-nmap"
+        ]
+      },
+      {
+        "group": "Information Gathering",
+        "pages": [
+          "modules/04-footprinting",
+          "modules/05-information-gathering-web-edition",
+          "modules/06-vulnerability-assessment"
+        ]
+      },
+      {
+        "group": "Tooling & Infrastructure",
+        "pages": [
+          "modules/07-file-transfers",
+          "modules/08-shells-and-payloads",
+          "modules/09-using-the-metasploit-framework",
+          "modules/10-password-attacks",
+          "modules/11-attacking-common-services",
+          "modules/12-pivoting-tunneling-port-forwarding"
+        ]
+      },
+      {
+        "group": "Active Directory",
+        "pages": [
+          "modules/13-active-directory-enumeration-attacks"
+        ]
+      },
+      {
+        "group": "Web Application Attacks",
+        "pages": [
+          "modules/14-using-web-proxies",
+          "modules/15-attacking-web-applications-with-ffuf",
+          "modules/16-login-brute-forcing",
+          "modules/17-sql-injection-fundamentals",
+          "modules/18-sqlmap-essentials",
+          "modules/19-cross-site-scripting-xss",
+          "modules/20-file-inclusion",
+          "modules/21-file-upload-attacks",
+          "modules/22-command-injections",
+          "modules/23-web-attacks",
+          "modules/24-attacking-common-applications"
+        ]
+      },
+      {
+        "group": "Privilege Escalation",
+        "pages": [
+          "modules/25-linux-privilege-escalation",
+          "modules/26-windows-privilege-escalation"
+        ]
+      },
+      {
+        "group": "Reporting & Capstone",
+        "pages": [
+          "modules/27-documentation-reporting",
+          "modules/28-attacking-enterprise-networks"
+        ]
+      }
+    ]
+  }
+}

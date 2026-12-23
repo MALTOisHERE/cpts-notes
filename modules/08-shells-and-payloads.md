@@ -1,4 +1,7 @@
-# Shells & Payloads
+---
+title: "Shells & Payloads"
+description: "CPTS field notes for HTB Academy module 08, Shells & Payloads: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 This module is the bridge between "found a vulnerability" and "I'm in." It covers the full taxonomy of shells (bind vs reverse, native vs web) and payloads (manual one-liners vs MSFvenom vs Metasploit exploit modules), on both Windows and Linux, plus the web shell variant, and closes with detection/blue-team awareness (MITRE ATT&CK Execution/C2 tactics).

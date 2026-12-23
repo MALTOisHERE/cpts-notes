@@ -1,4 +1,7 @@
-# SQLMap Essentials
+---
+title: "SQLMap Essentials"
+description: "CPTS field notes for HTB Academy module 18, SQLMap Essentials: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Automates everything covered manually in **SQL Injection Fundamentals** (17): detecting and exploiting SQL injection (all six technique types, "BEUSTQ"), enumerating databases/tables/columns/data, understanding/debugging sqlmap's own output and errors, fine-tuning the attack (prefix/suffix, level/risk, technique restriction, UNION tuning), bypassing web application protections (CSRF tokens, unique-value/calculated-parameter checks, IP blacklisting, WAFs via tamper scripts, chunked encoding/HTTP parameter pollution), and escalating to file read/write and a full interactive OS shell: all via the `sqlmap` tool instead of hand-crafted payloads.

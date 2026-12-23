@@ -1,4 +1,7 @@
-# Attacking Web Applications with Ffuf
+---
+title: "Attacking Web Applications with Ffuf"
+description: "CPTS field notes for HTB Academy module 15, Attacking Web Applications with Ffuf: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Covers `ffuf` (Fuzz Faster U Fool), the standard fast web fuzzer, and its many fuzzing modes: directory/page discovery, file-extension discovery, recursive fuzzing, subdomain/vhost discovery, and GET/POST parameter + value fuzzing. The core technique for discovering content and attack surface that isn't linked anywhere in a web app. Walked through end-to-end against a single running lab target (`academy.htb`): found `/blog` via directory fuzzing → discovered it runs PHP via extension fuzzing on `index.*` → found a hint pointing at `academy.htb` → since it's a private lab domain, had to manually add it to `/etc/hosts` → subdomain fuzzing (DNS-based) found nothing because there's no public DNS record → vhost fuzzing (`Host:` header against the one known IP) found a hidden `admin` vhost → recursive fuzzing on that vhost found `admin/admin.php` → GET then POST parameter fuzzing found the working `id` parameter → value-fuzzing a custom sequential wordlist against `id` found the valid record and the flag.

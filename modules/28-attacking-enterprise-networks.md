@@ -1,4 +1,7 @@
-# Attacking Enterprise Networks
+---
+title: "Attacking Enterprise Networks"
+description: "CPTS field notes for HTB Academy module 28, Attacking Enterprise Networks: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 This module ties together nearly every skill from the 27 preceding CPTS modules into one continuous, realistic engagement against Inlanefreight: External Information Gathering → web app exploitation → initial foothold → Linux privesc → pivoting → internal AD compromise → Domain Admin → post-exploitation/double-pivot → engagement closeout. The module explicitly recommends redoing the lab unguided afterward and building a full commercial-grade report from it (tying back to the Documentation & Reporting module). Path stats cited: ~250 hosts attacked, 400+ sections completed, 500+ challenge questions, 750k+ words read across the whole Penetration Tester path.

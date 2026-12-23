@@ -1,4 +1,7 @@
-# File Transfers
+---
+title: "File Transfers"
+description: "CPTS field notes for HTB Academy module 07, File Transfers: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 A reference-grade module: how to move files on/off a target when standard tools are blocked by application whitelisting, AV/EDR, or network firewalls/content filtering. The opening scenario (IIS RCE → blocked PowerShell → blocked GitHub/Certutil → blocked FTP egress → SMB finally works) is the thesis of the whole module: **always have several fallback file transfer techniques**, because any single one can be blocked by host or network controls. Knowledge here is reused constantly in later modules (AD attacks, Pivoting, Shells & Payloads, Priv Esc).

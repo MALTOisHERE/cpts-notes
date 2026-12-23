@@ -1,4 +1,7 @@
-# Attacking Common Applications
+---
+title: "Attacking Common Applications"
+description: "CPTS field notes for HTB Academy module 24, Attacking Common Applications: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 A survey of the "off-the-shelf" applications a pentester runs into constantly on internal and external assessments: CMSs (WordPress, Joomla, Drupal), servlet containers/CI tools (Tomcat, Jenkins), monitoring tools (Splunk, PRTG), ticketing/collaboration platforms (osTicket, GitLab), plus a long tail of legacy/niche surfaces (ColdFusion, IIS tilde enumeration, LDAP injection, CGI/Shellshock, thick-client apps, mass assignment, binary-embedded credentials). The core lesson repeated throughout: these applications are rarely exploitable via a flashy zero-day: the overwhelming majority of real-world compromises come from **default/weak credentials** and **abusing built-in, documented functionality** (theme editors, script consoles, custom app uploads, notification scripts) rather than from CVEs. Thorough manual + automated enumeration consistently outperforms blind exploitation.

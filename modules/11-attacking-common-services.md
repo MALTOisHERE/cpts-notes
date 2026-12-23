@@ -1,4 +1,7 @@
-# Attacking Common Services
+---
+title: "Attacking Common Services"
+description: "CPTS field notes for HTB Academy module 11, Attacking Common Services: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Service-specific attack techniques (as opposed to generic network recon) for the most commonly encountered services on an internal/external engagement: file shares (SMB/FTP), SQL databases (MySQL/MSSQL), RDP, DNS, and email (SMTP/POP3/O365). Introduces the module's own analytical framework: the "Concept of Attacks" (Source/Process/Privileges/Destination); and walks through a recent CVE for each service to illustrate it. Builds directly on Footprinting (04) and Password Attacks (10). Ends with a three-tier (Easy/Medium/Hard) Skills Assessment chaining multiple services together.

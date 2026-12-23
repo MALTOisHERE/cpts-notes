@@ -1,4 +1,7 @@
-# SQL Injection Fundamentals
+---
+title: "SQL Injection Fundamentals"
+description: "CPTS field notes for HTB Academy module 17, SQL Injection Fundamentals: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Core manual SQL injection module, built bottom-up: database/DBMS theory (relational vs NoSQL), practical MySQL CLI/syntax (CRUD, operators, precedence), then SQLi itself: how injection breaks a query's intended bounds, the full SQLi taxonomy (in-band/blind/out-of-band), authentication-bypass payloads (OR injection, comments), UNION-based injection (column-count discovery, data extraction), database/table/column enumeration via `INFORMATION_SCHEMA`, privilege checking, and file read/write through SQLi (leading to webshell upload when the DB user has file privileges); then closes with real mitigation techniques (sanitization, validation, least privilege, WAF, parameterized queries). The skills assessment adds Burp Suite HTTPS-interception setup as a black-box SQLi testing precondition.

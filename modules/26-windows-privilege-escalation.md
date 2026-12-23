@@ -1,4 +1,7 @@
-# Windows Privilege Escalation
+---
+title: "Windows Privilege Escalation"
+description: "CPTS field notes for HTB Academy module 26, Windows Privilege Escalation: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Local privilege escalation on Windows: going from an initial foothold (standard user, service account, or low-priv shell) to Administrator or NT AUTHORITY\SYSTEM. Covers situational awareness, Windows privilege/token model, abusing specific privileges (SeImpersonate, SeBackup, SeDebug, SeTakeOwnership), powerful built-in groups (Backup Operators, DnsAdmins, Hyper-V Admins, Print Operators, Server Operators), UAC bypass, weak permissions (services, registry, unquoted paths), kernel exploits, credential hunting/pillaging, Citrix/restricted-desktop breakout, and legacy OS (Server 2008, Windows 7) considerations. Real-world scenarios: LSASS dump over RDP/jump box, VMDK/VHDX mounting for offline hash extraction, MSSQL xp_cmdshell + SeImpersonate + Potato exploit chain.

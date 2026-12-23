@@ -1,4 +1,7 @@
-# Using the Metasploit Framework
+---
+title: "Using the Metasploit Framework"
+description: "CPTS field notes for HTB Academy module 09, Using the Metasploit Framework: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Metasploit Framework (MSF) end-to-end: msfconsole's architecture and module system, how to search/select/configure/run modules (exploits, auxiliary, post), payload theory (singles/stagers/stages, encoders), the built-in PostgreSQL database and workspaces, plugins/mixins, session and job management, Meterpreter as the core post-exploitation agent, msfvenom for standalone payload generation, and a high-level look at AV/IDS/IPS evasion. Full walkthroughs covered: EternalBlue (MS17-010) to a SYSTEM Meterpreter shell, an IIS6 WebDAV upload RCE with manual token-stealing + local exploit suggester + privesc, and an FTP-anonymous-upload → ASPX reverse shell → KiTrap0D privesc chain.

@@ -1,4 +1,7 @@
-# Pivoting, Tunneling, and Port Forwarding
+---
+title: "Pivoting, Tunneling, and Port Forwarding"
+description: "CPTS field notes for HTB Academy module 12, Pivoting, Tunneling, and Port Forwarding: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 How to reach and attack network segments that aren't directly routable from your attack box, by routing traffic through an already-compromised host ("pivot"). Covers the networking fundamentals that make pivoting possible, local/remote/dynamic SSH port forwarding, SOCKS proxies + proxychains, Metasploit's own pivoting (autoroute, socks_proxy, portfwd), and non-SSH tunneling tools for when SSH itself isn't available or is blocked (socat, Plink, sshuttle, rpivot, netsh portproxy, dnscat2 for DNS tunneling, chisel, ptunnel-ng for ICMP tunneling, SocksOverRDP for Windows/RDP-only environments). Closes with a Skills Assessment chaining a web shell through multiple internal hops to a Domain Controller, and a Detection & Prevention section mapping these techniques to MITRE ATT&CK.

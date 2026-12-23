@@ -1,4 +1,7 @@
-# File Inclusion
+---
+title: "File Inclusion"
+description: "CPTS field notes for HTB Academy module 20, File Inclusion: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Covers Local File Inclusion (LFI) and Remote File Inclusion (RFI) end-to-end: how a page that dynamically includes a file based on user input (e.g., `?language=en.php`) can be abused to read arbitrary local files, traverse the filesystem, bypass various filters/protections, and ultimately escalate to Remote Code Execution via PHP wrappers, RFI, uploaded malicious files, or poisoning logs/sessions with attacker-controlled PHP code. Closes with automated scanning/fuzzing techniques and a full defender-side prevention section.

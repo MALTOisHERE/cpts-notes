@@ -1,4 +1,7 @@
-# Penetration Testing Process
+---
+title: "Penetration Testing Process"
+description: "CPTS field notes for HTB Academy module 01, Penetration Testing Process: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Foundational module for the whole CPTS path. Covers what a pentest is, the legal/contractual framework around it, and the end-to-end process (pre-engagement → info gathering → vuln assessment → exploitation → post-exploitation → lateral movement → PoC/reporting → post-engagement). Exam-relevant for process/terminology questions and report-writing judgment calls, not commands.

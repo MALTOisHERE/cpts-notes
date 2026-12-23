@@ -1,4 +1,7 @@
-# Information Gathering - Web Edition
+---
+title: "Information Gathering - Web Edition"
+description: "CPTS field notes for HTB Academy module 05, Information Gathering - Web Edition: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Web reconnaissance = systematically collecting information about a target website/web app before deeper analysis or exploitation; part of the "Information Gathering" phase of the Pentest Process. Four primary goals: **identify assets** (pages, subdomains, IPs, tech stack), **discover hidden info** (backups, configs, internal docs), **analyze the attack surface** (tech + config weaknesses), **gather intelligence** (personnel, emails, patterns for social engineering).

@@ -1,4 +1,7 @@
-# Footprinting
+---
+title: "Footprinting"
+description: "CPTS field notes for HTB Academy module 04, Footprinting: condensed concepts, exact commands and a cheat sheet."
+---
 
 ## Overview
 Footprinting = active + passive enumeration of a target's infrastructure, hosts, and services to build a complete picture before attacking anything. HTB's **Enumeration Methodology** divides the whole pentest into 6 nested layers (exam-relevant):
