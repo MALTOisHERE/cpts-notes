@@ -265,8 +265,8 @@ sudo /home/nibbler/personal/stuff/monitor.sh
 Lesson: always append (never overwrite) a writable script you plan to abuse, and keep a backup copy first to avoid disruption. General technique covered in depth in Linux Privilege Escalation (25) / Windows Privilege Escalation (26).
 
 ## Cheat Sheet / Quick Reference
-- VPN: sudo openvpn <file>.ovpn, check with ip a (look for tun0).
-- First-box loop: nmap -sV -sC -p- <ip>, then enumerate found services/web dirs, then searchsploit / manual research, then get a shell, then sudo -l / linpeas.sh, then root.
+- VPN: `sudo openvpn <file>.ovpn`, check with `ip a` (look for tun0).
+- First-box loop: `nmap -sV -sC -p- <ip>`, then enumerate found services/web dirs, then searchsploit / manual research, then get a shell, then sudo -l / linpeas.sh, then root.
 - Always upgrade a raw netcat shell to a full TTY (python -c 'import pty; pty.spawn("/bin/bash")' then export TERM=xterm, stty raw -echo).
 
 ## Related HTB Machines / Labs
