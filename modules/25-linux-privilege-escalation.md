@@ -158,7 +158,7 @@ searchsploit <kernel version>
 
 **Sudo CVEs**:
 - **CVE-2021-3156 (Baron Samedit)**: heap-based buffer overflow in sudo 1.8.31 (Ubuntu 20.04), 1.8.27 (Debian 10), 1.9.2 (Fedora 33), etc. PoC (`blasty/CVE-2021-3156`) select target OS by number, run for root shell.
-- **CVE-2019-14287**: sudo <1.8.28 policy bypass: if sudoers allows running a command as a specific non-root user/ALL, `sudo -u#-1 <command>` resolves UID -1 to 0 (root) due to improper validation.
+- **CVE-2019-14287**: sudo `<1.8.28` policy bypass: if sudoers allows running a command as a specific non-root user/ALL, `sudo -u#-1 <command>` resolves UID -1 to 0 (root) due to improper validation.
 
 **Polkit**: `pkexec`/`pkaction`/`pkcheck` are polkit's sudo-equivalent tools; local authority rules live in `/etc/polkit-1/localauthority/50-local.d/*.pkla`. **CVE-2021-4034 (Pwnkit)**: memory corruption in `pkexec`, hidden 12+ years; compile the public PoC and run directly for instant root; no special prerequisites.
 
