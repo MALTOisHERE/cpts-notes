@@ -10,6 +10,14 @@ The website is hosted on [Mintlify](https://mintlify.com), built from `docs.json
 
 One-time setup for this to work: connect this repository to a Mintlify project (Mintlify dashboard -> Git Settings -> install the GitHub App, select this repo and the `main` branch), then set the custom domain in Mintlify's Site -> Publishing settings and point its DNS records at Mintlify as shown there.
 
+## Using this with AI agents / MCP
+
+Every page on the hosted site is also available as raw Markdown by appending `.md` to its URL (for example `https://cpts.malto.icu/modules/04-footprinting.md`), and `https://cpts.malto.icu/llms.txt` lists every page with its description and raw-Markdown link. The site also exposes a native MCP server, so an agent can query it directly instead of crawling pages:
+
+```bash
+claude mcp add --transport http cpts-notes https://cpts.malto.icu/mcp
+```
+
 ## A note on antivirus / Windows Defender
 
 These notes contain real exploit commands, payloads, and tool syntax (Mimikatz, msfvenom, reverse shells, credential-dumping one-liners, etc.) as plain text for reference. Some antivirus products flag files containing this kind of text as suspicious even though nothing here is executable. If your AV quarantines or complains about files in this repo after cloning, add an exclusion for the folder you cloned it into.

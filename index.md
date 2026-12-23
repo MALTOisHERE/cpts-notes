@@ -14,6 +14,14 @@ Condensed, hands-on notes for every module in the Hack The Box Academy "Penetrat
 
 Browse the modules in the sidebar. Every module follows the same structure: Overview, Key Concepts, Tools & Commands, Enumeration, Exploitation / Technique Walkthrough, Privilege Escalation Notes, Cheat Sheet / Quick Reference, Related HTB Machines / Labs, and Gotchas & Lessons Learned.
 
+## Using this with AI agents / MCP
+
+Every page here is also available as raw Markdown by appending `.md` to its URL (for example `https://cpts.malto.icu/modules/04-footprinting.md`), and `https://cpts.malto.icu/llms.txt` lists every page with its description and raw-Markdown link. This site also exposes a native MCP server, so an agent can query it directly instead of crawling pages:
+
+```bash
+claude mcp add --transport http cpts-notes https://cpts.malto.icu/mcp
+```
+
 ## A note on antivirus / Windows Defender
 
 These notes contain real exploit commands, payloads, and tool syntax (Mimikatz, msfvenom, reverse shells, credential-dumping one-liners, etc.) as plain text for reference. Some antivirus products flag files containing this kind of text as suspicious even though nothing here is executable. If your AV quarantines or complains about files after cloning the [source repo](https://github.com/MALTOisHERE/cpts-notes), add an exclusion for the folder you cloned it into.
