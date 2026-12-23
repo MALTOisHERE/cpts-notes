@@ -3,7 +3,10 @@ title: "CPTS Field Notes"
 description: "Condensed, hands-on field notes for all 28 modules of the HTB Certified Penetration Testing Specialist (CPTS) path."
 ---
 
-<img src="/images/cpts-badge.png" alt="HTB CPTS badge" width="160" style="display:block;margin:0 auto 1.5rem;" />
+<div style="display:flex;justify-content:center;align-items:center;gap:1.5rem;margin:0 0 1.5rem;">
+  <img src="/images/cpts-badge.png" alt="HTB CPTS badge" width="160" />
+  <img src="/images/mage.png" alt="CPTS mage artwork" width="160" />
+</div>
 
 Condensed, hands-on notes for every module in the Hack The Box Academy "Penetration Tester" (CPTS) certification path. Each module file was built by reading the module's full section text directly, not just the official cheatsheet, and distilling it into exam-ready notes with exact commands and syntax preserved.
 
