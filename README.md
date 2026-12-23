@@ -58,3 +58,7 @@ One-time setup for this to work on GitHub: in the repo's Settings -> Pages, set 
 
 Notes are based on the official HTB Academy module text for the CPTS path, read in full per module and rewritten in condensed form, with commands and syntax kept exact for use as exam reference.
 
+## License
+
+[MIT](LICENSE)
+
