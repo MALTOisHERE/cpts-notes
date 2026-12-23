@@ -17,6 +17,12 @@
       "dark": "#101927"
     }
   },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/MALTOisHERE/cpts-notes"
+    }
+  },
   "navigation": {
     "groups": [
       {
