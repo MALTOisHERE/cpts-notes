@@ -33,6 +33,11 @@ Every page on the hosted site is also available as raw Markdown by appending `.m
 claude mcp add --transport http cpts-notes https://cpts.malto.icu/mcp
 ```
 
+**Codex**:
+```bash
+codex mcp add cpts-notes --url https://cpts.malto.icu/mcp
+```
+
 **Cursor**: add to `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` in a project root (shareable with a team):
 ```json
 {
