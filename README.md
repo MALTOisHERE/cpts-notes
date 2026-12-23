@@ -10,6 +10,10 @@ The website is built automatically: edit a file under `modules/` (or `README.md`
 
 One-time setup for this to work on GitHub: in the repo's Settings -> Pages, set Source to "GitHub Actions".
 
+## A note on antivirus / Windows Defender
+
+These notes contain real exploit commands, payloads, and tool syntax (Mimikatz, msfvenom, reverse shells, credential-dumping one-liners, etc.) as plain text for reference. Some antivirus products flag files containing this kind of text as suspicious even though nothing here is executable. If your AV quarantines or complains about files in this repo after cloning, add an exclusion for the folder you cloned it into.
+
 ## Modules
 
 ### Fundamentals
