@@ -3,7 +3,10 @@
   "theme": "mint",
   "name": "CPTS Field Notes",
   "description": "Condensed, hands-on field notes for all 28 modules of the HTB Certified Penetration Testing Specialist (CPTS) path.",
-  "logo": "/logo/cpts.png",
+  "logo": {
+    "light": "/logo/cpts-light.png",
+    "dark": "/logo/cpts-dark.png"
+  },
   "colors": {
     "primary": "#4C7500",
     "light": "#9FEF00",
