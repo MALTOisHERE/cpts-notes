@@ -12,11 +12,27 @@ One-time setup for this to work: connect this repository to a Mintlify project (
 
 ## Using this with AI agents / MCP
 
-Every page on the hosted site is also available as raw Markdown by appending `.md` to its URL (for example `https://cpts.malto.icu/modules/04-footprinting.md`), and `https://cpts.malto.icu/llms.txt` lists every page with its description and raw-Markdown link. The site also exposes a native MCP server, so an agent can query it directly instead of crawling pages:
+Every page on the hosted site is also available as raw Markdown by appending `.md` to its URL (for example `https://cpts.malto.icu/modules/04-footprinting.md`), and `https://cpts.malto.icu/llms.txt` lists every page with its description and raw-Markdown link. The site also exposes a native MCP server at `https://cpts.malto.icu/mcp` (remote, streamable-HTTP, no auth required), so an agent can query it directly instead of crawling pages.
 
+**Claude Code**:
 ```bash
 claude mcp add --transport http cpts-notes https://cpts.malto.icu/mcp
 ```
+
+**Cursor**: add to `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` in a project root (shareable with a team):
+```json
+{
+  "mcpServers": {
+    "cpts-notes": {
+      "url": "https://cpts.malto.icu/mcp"
+    }
+  }
+}
+```
+
+**ChatGPT**: available on Business, Enterprise, and Edu plans only (not Plus/Pro/free) under Settings -> Connectors -> Add custom MCP server, using the URL above.
+
+**Other MCP-compatible tools**: any client that supports a remote, unauthenticated, streamable-HTTP MCP server can connect to the same URL directly.
 
 ## A note on antivirus / Windows Defender
 
