@@ -160,10 +160,10 @@ Fuzz for the vulnerable parameter name (not just linked form fields), then fuzz 
 
 ## Exploitation / Technique Walkthrough
 1. Confirm LFI with a basic traversal to `/etc/passwd` (or OS-equivalent); check verbose errors (if present) for path-prefix clues.
-2. If filtered, try bypasses in order: nested traversal (`....//`) → URL/double encoding → approved-path-prefix combination → (legacy targets only) path truncation / null byte.
+2. If filtered, try bypasses in order: nested traversal (`....//`) -> URL/double encoding -> approved-path-prefix combination -> (legacy targets only) path truncation / null byte.
 3. Use `php://filter/convert.base64-encode` to read application source code (often reveals more injection points, credentials, or secrets): fuzz for PHP files first, including non-200 status codes.
 4. Check `allow_url_include` (and `expect` extension presence) via the php.ini read, to know which RCE paths are viable.
-5. Escalate to RCE via the first available path: RFI (verify via loopback first, then host via HTTP/FTP/SMB) → PHP wrapper (`data://`/`php://input`/`expect://`) → LFI+Upload (image/zip/phar) → log/session poisoning (last resort, noisier, needs read privilege on the target log).
+5. Escalate to RCE via the first available path: RFI (verify via loopback first, then host via HTTP/FTP/SMB) -> PHP wrapper (`data://`/`php://input`/`expect://`) -> LFI+Upload (image/zip/phar) -> log/session poisoning (last resort, noisier, needs read privilege on the target log).
 6. If no direct parameter is vulnerable, consider Second-Order LFI: look for stored values (filenames, profile fields) that later get fed into an inclusion call elsewhere.
 
 ## Privilege Escalation Notes
@@ -178,7 +178,7 @@ LFI/RFI-achieved RCE lands a web-server-user shell (e.g. `www-data`); from there
 - Don't overlook Second-Order LFI: a sanitized direct parameter doesn't mean the app is safe if another stored field (uploaded filename, profile data) reaches the same inclusion function unsanitized.
 
 ## Related HTB Machines / Labs
-- Module's own Skills Assessment: Sumace Consulting Gmbh web app pentest: a newly added job-application form is the hinted point of interest, chaining discovery (fuzzing) → LFI confirmation → source read → RCE escalation.
+- Module's own Skills Assessment: Sumace Consulting Gmbh web app pentest: a newly added job-application form is the hinted point of interest, chaining discovery (fuzzing) -> LFI confirmation -> source read -> RCE escalation.
 
 ## Gotchas & Lessons Learned
 - Null-byte and path-truncation bypasses are obsolete on modern PHP (>= 5.3.4/5.5): don't waste time on them against a current target; know them for legacy/CTF-style boxes only.

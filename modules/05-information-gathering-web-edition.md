@@ -15,23 +15,23 @@ Web reconnaissance = systematically collecting information about a target websit
 ## Key Concepts
 
 ### WHOIS
-Query/response protocol for registered internet resources (domains, IP blocks, ASNs): "the internet's phonebook." Invented in the 1970s by Elizabeth Feinler's team at Stanford Research Institute for ARPANET. Returns: registrar, registrant/admin/tech contacts, creation/expiry dates, name servers, domain status flags (`clientDeleteProhibited` etc. = anti-hijacking protections). Useful for: identifying key personnel (social-engineering targets), discovering infra clues (name servers → hosting provider), and historical analysis (ownership/contact changes over time via services like WhoisFreaks). **Real-world triage value**: a domain registered days ago + privacy-shielded registrant + name servers tied to known bulletproof hosting = strong phishing/C2 indicator; this exact pattern is how analysts triage suspicious domains in phishing/malware investigations.
+Query/response protocol for registered internet resources (domains, IP blocks, ASNs): "the internet's phonebook." Invented in the 1970s by Elizabeth Feinler's team at Stanford Research Institute for ARPANET. Returns: registrar, registrant/admin/tech contacts, creation/expiry dates, name servers, domain status flags (`clientDeleteProhibited` etc. = anti-hijacking protections). Useful for: identifying key personnel (social-engineering targets), discovering infra clues (name servers -> hosting provider), and historical analysis (ownership/contact changes over time via services like WhoisFreaks). **Real-world triage value**: a domain registered days ago + privacy-shielded registrant + name servers tied to known bulletproof hosting = strong phishing/C2 indicator; this exact pattern is how analysts triage suspicious domains in phishing/malware investigations.
 
 ### DNS (recon-focused, builds on Module 4's DNS section)
-DNS = the internet's "GPS": resolver → root server → TLD server → authoritative server → answer, cached back down the chain. The **hosts file** (`/etc/hosts` Linux/Mac, `C:\Windows\System32\drivers\etc\hosts` Windows) provides manual, local-only overrides that bypass DNS entirely: essential for accessing vhosts that have no public DNS record (format: `<IP> <hostname> [<alias>...]`). A **zone** = the portion of namespace one entity administers (e.g. `example.com` + all its subdomains); the **zone file** on the authoritative server holds all its resource records and must contain exactly one SOA + at least one NS record.
+DNS = the internet's "GPS": resolver -> root server -> TLD server -> authoritative server -> answer, cached back down the chain. The **hosts file** (`/etc/hosts` Linux/Mac, `C:\Windows\System32\drivers\etc\hosts` Windows) provides manual, local-only overrides that bypass DNS entirely: essential for accessing vhosts that have no public DNS record (format: `<IP> <hostname> [<alias>...]`). A **zone** = the portion of namespace one entity administers (e.g. `example.com` + all its subdomains); the **zone file** on the authoritative server holds all its resource records and must contain exactly one SOA + at least one NS record.
 
 ### `dig` quick reference
 ```bash
 dig domain.com             # Default A record lookup
 dig domain.com MX/NS/TXT/CNAME/SOA/AAAA
 dig @1.1.1.1 domain.com    # Query a specific nameserver
-dig +trace domain.com      # Show full resolution path root→TLD→authoritative
+dig +trace domain.com      # Show full resolution path root->TLD->authoritative
 dig -x 192.168.1.1         # Reverse lookup
 dig +short domain.com      # Concise answer only
 dig +noall +answer domain.com   # Only the answer section
 dig domain.com ANY         # All records (many servers now ignore ANY per RFC 8482)
 ```
-`dig` output sections: Header (opcode/status/flags, `qr`=is-a-response, `rd`=recursion-desired, `ad`=authentic-data) → Question → Answer → (Authority/Additional) → Footer (query time, server, timestamp, msg size). An `OPT` pseudosection appears when EDNS (larger messages / DNSSEC) is in play. **Caution**: excessive DNS queries can be rate-limited/detected: always have authorization.
+`dig` output sections: Header (opcode/status/flags, `qr`=is-a-response, `rd`=recursion-desired, `ad`=authentic-data) -> Question -> Answer -> (Authority/Additional) -> Footer (query time, server, timestamp, msg size). An `OPT` pseudosection appears when EDNS (larger messages / DNSSEC) is in play. **Caution**: excessive DNS queries can be rate-limited/detected: always have authorization.
 
 ### Subdomains & enumeration
 Subdomains often host dev/staging environments (relaxed security), hidden login portals, legacy/forgotten apps, and leaked sensitive files: high-value recon targets precisely because they're not linked from the main site.
@@ -143,7 +143,7 @@ Search engines index far more than a site's visible nav: operators let you mine 
 Classic dorks: `site:example.com inurl:login`, `site:example.com filetype:pdf`, `site:example.com inurl:config.php`, `site:example.com inurl:backup` / `filetype:sql` (DB backup hunting). Full catalog: **Google Hacking Database (GHDB)**.
 
 ### Web Archives (Wayback Machine)
-Internet Archive project, archiving since 1996 via automated crawl→archive→access cycle. Archive frequency varies by site popularity/change-rate; **does not capture everything** (prioritizes culturally/historically "valuable" sites) and owners can request exclusion (not guaranteed). Recon value: uncovers **old pages/directories/subdomains no longer linked** (potential leftover vulnerabilities), tracks structural/content changes over time, is a passive/stealthy technique (no direct target interaction). First-ever HTB Academy archive snapshot example: 2017-06-10 @ 04:23:01.
+Internet Archive project, archiving since 1996 via automated crawl->archive->access cycle. Archive frequency varies by site popularity/change-rate; **does not capture everything** (prioritizes culturally/historically "valuable" sites) and owners can request exclusion (not guaranteed). Recon value: uncovers **old pages/directories/subdomains no longer linked** (potential leftover vulnerabilities), tracks structural/content changes over time, is a passive/stealthy technique (no direct target interaction). First-ever HTB Academy archive snapshot example: 2017-06-10 @ 04:23:01.
 
 ### Automation frameworks
 - **ReconSpider** (custom HTB Scrapy spider): outputs `results.json` with keys: `emails`, `links`, `external_files`, `js_files`, `form_fields`, `images`, `videos`, `audio`, `comments`.
@@ -192,20 +192,20 @@ jq '.[] | select(.file != null) | .file' example_data.json | awk -F. '{print $NF
 ```
 
 ## Enumeration (recon workflow order, as taught)
-1. WHOIS → registrar/registrant/name servers
-2. DNS (`dig` all record types) → mail/infra clues
-3. Subdomain enumeration (active brute-force + passive CT logs) → expand attack surface
-4. Zone transfer attempt → free win if misconfigured
-5. Virtual host discovery (gobuster vhost) → hidden sites behind the same IP
-6. Fingerprinting (headers, wafw00f, Nikto) → tech stack + WAF awareness
-7. Crawling (Scrapy/ReconSpider/Burp Spider/ZAP) → site map + leaked files/comments/metadata
-8. robots.txt + .well-known → owner-revealed hidden paths + standardized config endpoints
-9. Search engine discovery / Google Dorking → indexed leaks outside the site's own crawl
-10. Web Archives (Wayback Machine) → historical content no longer live
+1. WHOIS -> registrar/registrant/name servers
+2. DNS (`dig` all record types) -> mail/infra clues
+3. Subdomain enumeration (active brute-force + passive CT logs) -> expand attack surface
+4. Zone transfer attempt -> free win if misconfigured
+5. Virtual host discovery (gobuster vhost) -> hidden sites behind the same IP
+6. Fingerprinting (headers, wafw00f, Nikto) -> tech stack + WAF awareness
+7. Crawling (Scrapy/ReconSpider/Burp Spider/ZAP) -> site map + leaked files/comments/metadata
+8. robots.txt + .well-known -> owner-revealed hidden paths + standardized config endpoints
+9. Search engine discovery / Google Dorking -> indexed leaks outside the site's own crawl
+10. Web Archives (Wayback Machine) -> historical content no longer live
 11. Automate the whole pipeline (FinalRecon / ReconSpider / Recon-ng) once comfortable manually
 
 ## Exploitation / Technique Walkthrough
-No single guided "pwn a box" lab in this module: it's a recon-technique module, reinforced through a **Skills Assessment** at the end requiring: WHOIS lookup, robots.txt analysis, subdomain brute-forcing, and crawling + result analysis, explicitly noting to "add subdomains to your hosts file as you discover them" (ties back to the hosts-file-as-vhost-access-method concept taught earlier). The closest thing to a walkthrough is the running `inlanefreight.com` fingerprinting example: `curl -I` chain → WordPress redirect discovery → `wafw00f` (Wordfence detected) → `nikto -Tuning b` (outdated Apache, missing security headers, WP login page, license.txt disclosure) → `ReconSpider`/`FinalRecon` to extract emails/links/files/JS/comments at scale.
+No single guided "pwn a box" lab in this module: it's a recon-technique module, reinforced through a **Skills Assessment** at the end requiring: WHOIS lookup, robots.txt analysis, subdomain brute-forcing, and crawling + result analysis, explicitly noting to "add subdomains to your hosts file as you discover them" (ties back to the hosts-file-as-vhost-access-method concept taught earlier). The closest thing to a walkthrough is the running `inlanefreight.com` fingerprinting example: `curl -I` chain -> WordPress redirect discovery -> `wafw00f` (Wordfence detected) -> `nikto -Tuning b` (outdated Apache, missing security headers, WP login page, license.txt disclosure) -> `ReconSpider`/`FinalRecon` to extract emails/links/files/JS/comments at scale.
 
 ## Privilege Escalation Notes
 Not applicable: this module is purely reconnaissance/information-gathering, upstream of any exploitation or privesc work (those are covered in dedicated later modules: SQL Injection, XSS, File Inclusion, Command Injection, etc., all of which this recon phase feeds into by revealing the tech stack and hidden endpoints to target).

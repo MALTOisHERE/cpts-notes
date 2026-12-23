@@ -4,10 +4,10 @@ description: "CPTS field notes for HTB Academy module 13, Active Directory Enume
 ---
 
 ## Overview
-The core Windows-domain module of the path. Framed around a running Inlanefreight engagement: external recon → file-upload foothold → internal AD enumeration → full chain of credential-theft and misconfiguration attacks → child-domain → parent-domain escalation → cross-forest trust abuse → hardening/auditing advice → two full skills-assessment scenarios. Lab topology used throughout: INLANEFREIGHT.LOCAL (root), LOGISTICS.INLANEFREIGHT.LOCAL (child), FREIGHTLOGISTICS.LOCAL (separate forest, bidirectional trust). Attack hosts: MS01 (Windows) and ATTACK01 (Parrot Linux), toolkits at `C:\Tools` and `/opt`.
+The core Windows-domain module of the path. Framed around a running Inlanefreight engagement: external recon -> file-upload foothold -> internal AD enumeration -> full chain of credential-theft and misconfiguration attacks -> child-domain -> parent-domain escalation -> cross-forest trust abuse -> hardening/auditing advice -> two full skills-assessment scenarios. Lab topology used throughout: INLANEFREIGHT.LOCAL (root), LOGISTICS.INLANEFREIGHT.LOCAL (child), FREIGHTLOGISTICS.LOCAL (separate forest, bidirectional trust). Attack hosts: MS01 (Windows) and ATTACK01 (Parrot Linux), toolkits at `C:\Tools` and `/opt`.
 
 ## Key Concepts
-- **Kerberos basics**: TGT from KDC using password-derived key → TGS from the KDC for a specific service (encrypted with *that service account's* password hash) → present TGS to the service. The **krbtgt** account's hash signs every TGT in the domain: compromise it and you can forge tickets for anyone (Golden Ticket).
+- **Kerberos basics**: TGT from KDC using password-derived key -> TGS from the KDC for a specific service (encrypted with *that service account's* password hash) -> present TGS to the service. The **krbtgt** account's hash signs every TGT in the domain: compromise it and you can forge tickets for anyone (Golden Ticket).
 - **Kerberoasting**: any authenticated user can request a TGS for any account with an SPN: that TGS is crackable offline since it's encrypted with the service account's hash. RC4 (etype 23) is weak and crackable; AES (etype 17/18) is far stronger; `msDS-SupportedEncryptionTypes` tells you which. Rubeus `/tgtdeleg` can downgrade AES accounts to force RC4 tickets (doesn't work against Server 2019 DCs).
 - **ASREPRoasting**: accounts with `DONT_REQ_PREAUTH` let anyone request an AS-REP with zero credentials: partly encrypted with the user's password hash, crackable offline.
 - **LLMNR/NBT-NS poisoning**: Windows name-resolution fallback broadcasts that `Responder`/`Inveigh` answer, tricking victims into NTLMv2 auth to the attacker.
@@ -16,7 +16,7 @@ The core Windows-domain module of the path. Framed around a running Inlanefreigh
 - **Golden Ticket / SID History abuse**: with krbtgt hash in hand, forge tickets for any (even nonexistent) user with arbitrary group memberships. Within a forest, SID History is trusted between parent/child by default (no SID Filtering): adding the parent's **Enterprise Admins** SID as an "Extra SID" on a forged child-domain ticket yields parent-domain compromise (the "ExtraSids attack"). Across *separate forests*, Kerberoasting still works if a trust allows it, and admin password reuse / foreign group membership (an account from Domain A placed in a Domain B **Domain Local group**, e.g. built-in Administrators) are the common wins.
 - **ACL abuse**: misconfigured ACEs (`GenericAll`, `GenericWrite`, `WriteDACL`, `WriteOwner`, `ForceChangePassword`, `AddSelf`, `AllExtendedRights`) on users/groups/GPOs/the domain object itself let a low-priv compromise snowball: chase these chains with BloodHound or manual `Get-DomainObjectACL -ResolveGUIDs`.
 - **GPO abuse**: rights over a GPO linked to an OU = arbitrary code/settings pushed to everything under that OU (new local admin, scheduled task, malicious logon script): `SharpGPOAbuse` automates this.
-- **Named CVEs covered**: NoPac/SamAccountName spoofing (CVE-2021-42278/42287, rename a machine account to match a DC, get issued tickets as the DC), PrintNightmare (CVE-2021-34527/1675, print spooler RPC → arbitrary DLL load as SYSTEM), PetitPotam (CVE-2021-36942, unauthenticated MS-EFSRPC coercion of DC→attacker NTLM auth, relayed to AD CS web enrollment for a DC certificate → TGT → DCSync).
+- **Named CVEs covered**: NoPac/SamAccountName spoofing (CVE-2021-42278/42287, rename a machine account to match a DC, get issued tickets as the DC), PrintNightmare (CVE-2021-34527/1675, print spooler RPC -> arbitrary DLL load as SYSTEM), PetitPotam (CVE-2021-36942, unauthenticated MS-EFSRPC coercion of DC->attacker NTLM auth, relayed to AD CS web enrollment for a DC certificate -> TGT -> DCSync).
 
 ## Tools & Commands
 Full roster referenced across the module (who's who, from "Tools of the Trade"):
@@ -33,7 +33,7 @@ Full roster referenced across the module (who's who, from "Tools of the Trade"):
 - **smbmap/Snaffler**: share content hunting.
 - **LAPSToolkit**: LAPS delegation enum.
 - **Mimikatz**: dcsync, golden ticket, SID history, credential dumping.
-- **mssqlclient.py/PowerUpSQL**: SQL admin abuse → xp_cmdshell.
+- **mssqlclient.py/PowerUpSQL**: SQL admin abuse -> xp_cmdshell.
 - **noPac.py / CVE-2021-1675.py / PetitPotam.py / ntlmrelayx.py / gettgtpkinit.py / getnthash.py**: the three bleeding-edge CVEs.
 - **adidnsdump**: AD-integrated DNS zone dump over LDAP.
 - **gpp-decrypt**: GPP cPassword decryption, AES key is public.
@@ -392,13 +392,13 @@ group3r.exe -f report.log                                                       
 Unauthenticated: null sessions (`rpcclient`/`enum4linux`), LLMNR/NBT-NS poisoning, Kerberos pre-auth username enumeration (`kerbrute`), anonymous LDAP bind. Authenticated: PowerView/ActiveDirectory module/BloodHound to map users, groups, computers, ACLs, GPOs, and trusts. BloodHound is the single most valuable tool once any domain creds exist: always run it first, even against a low-priv account.
 
 ## Exploitation / Technique Walkthrough
-Standard engagement chain, as run start-to-finish across the module's two skills assessments: external recon → initial foothold (file upload web shell, or LLMNR poison/anonymous enum internally) → valid low-priv creds → BloodHound/PowerView enumeration → identify Kerberoastable/ASREPRoastable accounts or abusable ACLs → crack/abuse to escalate → check remote-access rights (RDP/WinRM/SQLAdmin) and the Double Hop problem when pivoting via WinRM → DCSync or Golden Ticket for full domain compromise → (child domain) ExtraSids attack to reach the parent → (separate forest) cross-forest Kerberoasting / foreign group membership / password reuse.
+Standard engagement chain, as run start-to-finish across the module's two skills assessments: external recon -> initial foothold (file upload web shell, or LLMNR poison/anonymous enum internally) -> valid low-priv creds -> BloodHound/PowerView enumeration -> identify Kerberoastable/ASREPRoastable accounts or abusable ACLs -> crack/abuse to escalate -> check remote-access rights (RDP/WinRM/SQLAdmin) and the Double Hop problem when pivoting via WinRM -> DCSync or Golden Ticket for full domain compromise -> (child domain) ExtraSids attack to reach the parent -> (separate forest) cross-forest Kerberoasting / foreign group membership / password reuse.
 
 ## Privilege Escalation Notes
 This module IS largely privilege escalation within AD: Kerberoasting/ASREPRoasting (crack a service/user account), ACL abuse (misconfigured rights chains), DCSync (full hash dump once replication rights obtained), Golden Tickets + SID History (persistent forged, cross-domain access), NoPac/PrintNightmare/PetitPotam (direct-to-SYSTEM/DC-compromise CVEs, often from a bare low-priv domain account), GPO abuse (OU-wide code execution), Exchange group memberships and the Printer Bug (default over-privileged service accounts coerced into relayable auth).
 
 ## Cheat Sheet / Quick Reference
-- Any domain creds, no matter how low-priv → run BloodHound immediately; it's the fastest way to see the actual attack path.
+- Any domain creds, no matter how low-priv -> run BloodHound immediately; it's the fastest way to see the actual attack path.
 - Always check for Kerberoastable (`-SPN`) and ASREPRoastable (`-PreauthNotRequired`) accounts early: often instant wins.
 - `crackmapexec`/`netexec` is the single most multi-purpose tool across this whole module (spraying, enum, exec, hash dumping, GPP modules).
 - DCSync rights are a target in themselves: check who holds `DS-Replication-Get-Changes-All` before assuming you need full DC code execution; Exchange-related groups are a common unexpected holder.
@@ -407,7 +407,7 @@ This module IS largely privilege escalation within AD: Kerberoasting/ASREPRoasti
 - Bidirectional forest trust = free second attack surface: cross-forest Kerberoast, check `Get-DomainForeignGroupMember`, and always test password/account-name reuse between the two domains' privileged accounts.
 
 ## Related HTB Machines / Labs
-- Module's own extensive Skills Assessments (two full AD environments: external file-upload foothold → DA, and internal-only foothold → DA) are the primary practice ground.
+- Module's own extensive Skills Assessments (two full AD environments: external file-upload foothold -> DA, and internal-only foothold -> DA) are the primary practice ground.
 - Named boxes referenced for further practice: Forest, Active, Reel, Mantis (MS14-068), Blackfield, Monteverde.
 - Pro Labs: Dante (intro AD exposure), Offshore (advanced AD).
 

@@ -20,7 +20,7 @@ A full exploit chain often runs this cycle **twice**: once to trigger the initia
 To attack any service: understand its purpose, how to interact with it (CLI/GUI/tools), what tools exist for it, and what you can do with access. Service misconfigurations repeat across protocols: default/weak/blank credentials, anonymous authentication, misconfigured access rights (RBAC vs ACL), and "unnecessary defaults" (OWASP Top 10 Security Misconfiguration: unused features/ports/accounts enabled, default accounts/passwords unchanged, verbose error handling, outdated security settings). Hardening = disable what isn't needed, patch management, segmentation, repeatable hardening process across dev/QA/prod.
 
 ### Finding sensitive information
-Treat every service like a detective would: a single innocuous-looking piece of information (a filename, an empty file with a username as its name) can be the thread that unravels the whole chain (illustrated with an FTP→email→MSSQL RCE scenario in the module). Look for: usernames, emails, passwords, DNS records, IPs, source code, config files, PII; across file shares, email, and databases specifically in this module.
+Treat every service like a detective would: a single innocuous-looking piece of information (a filename, an empty file with a username as its name) can be the thread that unravels the whole chain (illustrated with an FTP->email->MSSQL RCE scenario in the module). Look for: usernames, emails, passwords, DNS records, IPs, source code, config files, PII; across file shares, email, and databases specifically in this module.
 
 ### SMB/file-share interaction
 SMB over NetBIOS (TCP 139) vs native SMB over TCP/IP (TCP 445, since Windows 2000); Samba = the Linux/Unix open-source SMB implementation. MSRPC commonly rides over SMB named pipes. Windows interacts via CMD (`dir`, `net use`, `findstr`) or PowerShell (`Get-ChildItem`, `New-PSDrive`, `PSCredential` objects, `Select-String`); Linux mounts via `mount -t cifs` (requires `cifs-utils`) then uses native `find`/`grep`.
@@ -156,12 +156,12 @@ swaks --from notifications@inlanefreight.com --to employees@inlanefreight.com --
 Service identification from Nmap/Footprinting (modules 03/04) determines which playbook applies; always confirm version/config (anonymous FTP? null SMB session? `xp_cmdshell` already enabled? zone transfer allowed? is the domain on O365?) before attacking. MX record lookups (`host -t MX`/`dig mx`) determine whether email enumeration should target self-hosted SMTP/POP3/IMAP or a cloud provider's own toolchain.
 
 ## Exploitation / Technique Walkthrough
-- **FTP**: `ftp-anon` NSE check → anonymous login → hunt files, or brute force (Medusa) if no anonymous access, or FTP Bounce (`-b`) to port-scan an internal host through the FTP server, or CoreFTP CVE-2022-22836 (HTTP PUT + path traversal → arbitrary file write).
-- **SMB**: null session → share enum (smbmap/enum4linux-ng/rpcclient) → creds found (spray via CrackMapExec) → PsExec/smbexec/atexec for command execution → SAM dump → Pass-the-Hash, or force authentication (Responder/`xp_dirtree`-style tricks) and relay/crack the captured NetNTLMv2 hash.
-- **MSSQL/MySQL**: valid creds → enumerate DBs/tables/data → enable `xp_cmdshell` for OS command execution, or read/write local files (`OPENROWSET`/`LOAD_FILE`/`INTO OUTFILE`, webshell drop), or steal the service account's hash via `xp_dirtree`/`xp_subdirs` forced-auth to a listener, or escalate via `IMPERSONATE`/`EXECUTE AS LOGIN = 'sa'`, or pivot through linked servers to a less-restricted instance.
-- **RDP**: spray/brute force creds → direct login, or (with SYSTEM already) hijack another session via `tscon` + a self-created service, or Pass-the-Hash via Restricted Admin Mode registry key + `xfreerdp /pth`.
-- **DNS**: zone transfer attempt (`dig AXFR`) → subdomain enumeration (Subfinder/Subbrute) → check CNAMEs for dangling third-party targets → register the resource to complete a subdomain takeover; or ARP-poison + DNS-spoof on a local segment to redirect victims.
-- **Email**: MX lookup → self-hosted (VRFY/EXPN/RCPT TO or `smtp-user-enum`) or cloud (`o365spray --validate/--enum/--spray`) user enumeration → password spray → mailbox access, or independently test/exploit an open relay for spoofed phishing.
+- **FTP**: `ftp-anon` NSE check -> anonymous login -> hunt files, or brute force (Medusa) if no anonymous access, or FTP Bounce (`-b`) to port-scan an internal host through the FTP server, or CoreFTP CVE-2022-22836 (HTTP PUT + path traversal -> arbitrary file write).
+- **SMB**: null session -> share enum (smbmap/enum4linux-ng/rpcclient) -> creds found (spray via CrackMapExec) -> PsExec/smbexec/atexec for command execution -> SAM dump -> Pass-the-Hash, or force authentication (Responder/`xp_dirtree`-style tricks) and relay/crack the captured NetNTLMv2 hash.
+- **MSSQL/MySQL**: valid creds -> enumerate DBs/tables/data -> enable `xp_cmdshell` for OS command execution, or read/write local files (`OPENROWSET`/`LOAD_FILE`/`INTO OUTFILE`, webshell drop), or steal the service account's hash via `xp_dirtree`/`xp_subdirs` forced-auth to a listener, or escalate via `IMPERSONATE`/`EXECUTE AS LOGIN = 'sa'`, or pivot through linked servers to a less-restricted instance.
+- **RDP**: spray/brute force creds -> direct login, or (with SYSTEM already) hijack another session via `tscon` + a self-created service, or Pass-the-Hash via Restricted Admin Mode registry key + `xfreerdp /pth`.
+- **DNS**: zone transfer attempt (`dig AXFR`) -> subdomain enumeration (Subfinder/Subbrute) -> check CNAMEs for dangling third-party targets -> register the resource to complete a subdomain takeover; or ARP-poison + DNS-spoof on a local segment to redirect victims.
+- **Email**: MX lookup -> self-hosted (VRFY/EXPN/RCPT TO or `smtp-user-enum`) or cloud (`o365spray --validate/--enum/--spray`) user enumeration -> password spray -> mailbox access, or independently test/exploit an open relay for spoofed phishing.
 
 ### Skills Assessment scenario (3 tiers)
 Easy: a server managing emails, customers, and files (chains file-share + email enumeration). Medium: an internal `inlanefreight.htb`-domain server storing emails/files, used rarely/for testing (implies weaker hardening on a low-visibility host). Hard: an internal server managing files/forms plus an unspecified database (implies MSSQL/MySQL exploitation to reach the final flag). Each targets realistically chaining multiple services from this module exactly as the "Finding Sensitive Information" section's worked example demonstrated.
@@ -171,7 +171,7 @@ Easy: a server managing emails, customers, and files (chains file-share + email 
 
 ## Cheat Sheet / Quick Reference
 - Always try null/anonymous auth first on FTP and SMB before brute-forcing.
-- MSSQL creds in hand → check `is_srvrolemember('sysadmin')` and linked servers (`sysservers`) immediately; look for `IMPERSONATE` grants if not already sysadmin.
+- MSSQL creds in hand -> check `is_srvrolemember('sysadmin')` and linked servers (`sysservers`) immediately; look for `IMPERSONATE` grants if not already sysadmin.
 - `crackmapexec`/`netexec` is the Swiss-army-knife for SMB auth testing, command exec, and hash dumping in one tool.
 - Zone transfer (`dig AXFR`) is a one-shot, zero-auth way to potentially dump an entire internal DNS zone: always try it.
 - A dangling CNAME returning a provider-specific "not found" error (e.g. AWS S3 `NoSuchBucket`) is a strong subdomain-takeover signal: check `can-i-take-over-xyz` for the provider.
@@ -179,7 +179,7 @@ Easy: a server managing emails, customers, and files (chains file-share + email 
 - Password spraying (1 password, many users, careful interval) is always safer than brute force against a single account when a lockout policy might be in play: true across SMB, RDP, and email alike.
 
 ## Related HTB Machines / Labs
-- Module's own 3-tier Skills Assessment (Easy/Medium/Hard) chains these services together (e.g., SMB creds found → MSSQL access → `xp_cmdshell` → shell).
+- Module's own 3-tier Skills Assessment (Easy/Medium/Hard) chains these services together (e.g., SMB creds found -> MSSQL access -> `xp_cmdshell` -> shell).
 - HTB boxes referenced directly by the module for these attack classes: **Rabbit** (OWA brute force + malicious macro phishing), **SneakyMailer** (phishing + IMAP inbox enumeration via Netcat), **Reel** (SMTP user brute force + malicious RTF phishing). `ippsec.rocks` can be searched by technique/term to find matching HTB box walkthroughs generally.
 
 ## Gotchas & Lessons Learned

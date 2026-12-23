@@ -192,7 +192,7 @@ netstat -antb |findstr 1080                                          # confirm t
 Internal segment discovery (manual ping sweeps, `autoroute` + `ping_sweep`, proxied nmap scans) IS the enumeration step once a pivot point exists: repeats Nmap/Footprinting techniques but routed through the compromised host. Checking for a second/third NIC (`ifconfig`/`ipconfig`) on every newly compromised host is the first pivoting-specific enumeration step, before any tool is launched.
 
 ## Exploitation / Technique Walkthrough
-Typical chain: compromise an internet-facing/DMZ host → identify it's dual-homed (`ifconfig`/`ipconfig` shows a second internal NIC) → establish a tunnel matching what egress the environment allows (SSH dynamic forward if SSH works; chisel/rpivot for HTTP-only; dnscat2 for DNS-only; ptunnel-ng for ICMP-only; netsh portproxy/SocksOverRDP for Windows-only jump hosts) → proxychains/autoroute/sshuttle to reach internal-only services → repeat the full attack lifecycle (enum → exploit) against the newly reachable segment, chaining further pivots as needed until the target (e.g., a Domain Controller) is reached.
+Typical chain: compromise an internet-facing/DMZ host -> identify it's dual-homed (`ifconfig`/`ipconfig` shows a second internal NIC) -> establish a tunnel matching what egress the environment allows (SSH dynamic forward if SSH works; chisel/rpivot for HTTP-only; dnscat2 for DNS-only; ptunnel-ng for ICMP-only; netsh portproxy/SocksOverRDP for Windows-only jump hosts) -> proxychains/autoroute/sshuttle to reach internal-only services -> repeat the full attack lifecycle (enum -> exploit) against the newly reachable segment, chaining further pivots as needed until the target (e.g., a Domain Controller) is reached.
 
 ### Skills Assessment scenario
 Starting from a web shell left by a teammate on `support.inlanefreight.local`, the objective is to enumerate and pivot hop-by-hop: through whatever services/credentials are discovered at each stage; until reaching the Inlanefreight Domain Controller, grabbing flags along the way. HTB explicitly recommends documenting findings and sketching the network topology as you go (e.g., with draw.io), since different hops may require entirely different pivoting techniques from this module and attempting it purely "on the fly" is difficult.
@@ -211,7 +211,7 @@ Not directly applicable: pivoting is a network-access technique, not a privesc o
 - `sshuttle` is the "set it and forget it" option when you want to run tools directly without prefixing every command with `proxychains`: but SSH-only, no Tor/HTTP-proxy support unlike proxychains.
 
 ## Related HTB Machines / Labs
-- Module's own Skills Assessment: web shell on `support.inlanefreight.local` → multi-hop pivot chain → Inlanefreight Domain Controller.
+- Module's own Skills Assessment: web shell on `support.inlanefreight.local` -> multi-hop pivot chain -> Inlanefreight Domain Controller.
 - HTB boxes referenced directly for these techniques: **Reddish** (chisel; also covered in IppSec's video, including building/shrinking the chisel binary at the 24:29 mark), **Enterprise** and **Inception** (IppSec walkthroughs covering pivoting techniques generally).
 - Pro Labs recommended for deeper chained-pivoting practice: **Dante**, **Offshore**, **RastaLabs**: Mini Pro Lab **Ascension** (two AD domains).
 

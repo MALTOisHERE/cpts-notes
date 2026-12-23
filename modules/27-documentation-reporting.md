@@ -16,7 +16,7 @@ Soft-skill module on notetaking, evidence organization, and report writing: the 
 - The Executive Summary is written for a **non-technical** reader: no acronyms, no vendor names, specific numbers not vague words ("several"), describe impact in terms of what data/access was obtained, not technical jargon like "Domain Admin."
 - Every finding needs: description, impact, affected systems, recommendation, references, and reproduction steps/evidence: optionally CVE/CVSS/OWASP IDs.
 - Remediation recommendations should be **specific and actionable** (exact registry keys/values to change), not generic ("harden your registry").
-- Report QA (ideally 2 independent reviewers) and a Draft → client review → Final workflow are standard; some auditors only accept a "Final" labeled report.
+- Report QA (ideally 2 independent reviewers) and a Draft -> client review -> Final workflow are standard; some auditors only accept a "Final" labeled report.
 - Client communication cadence: start notification, stop notification (daily), immediate out-of-band notification for critical/RCE findings, and a final report review meeting.
 
 ## Tools & Commands
@@ -77,10 +77,10 @@ Recommended Markdown categories (Obsidian works well since folders + notes combi
 Prefer terminal/text output over screenshots where possible (easier to redact/highlight, copy-pasteable for the client to reproduce). Only credentials/PII typically need redaction from terminal output: truncate hashes to first/last 3-4 chars, use `<REDACTED>` placeholders for cleartext. Never alter command output except to shorten with `<SNIP>` or to remove profanity/crude cracked passwords (the two acceptable exceptions to "never alter evidence"). Track payloads (path, hash, host, cleanup status) and any account creation/system modification (host, timestamp, description, location, credentials) in a payload log / activity log for accountability. Never collect or exfiltrate actual sensitive PII; screenshot the directory listing of a sensitive file share rather than opening files.
 
 ### The Sample Attack Chain (INLANEFREIGHT.LOCAL Internal Pentest)
-Demonstrates how to narrate a multi-step compromise for a report: Responder captures an NTLMv2 hash for user `bsmith` → cracked offline with Hashcat → BloodHound.py enumeration reveals SPN accounts → targeted Kerberoasting (`GetUserSPNs.py -request-user`) against `mssqlsvc` (local admin on SQL01) → hash cracked → CrackMapExec `--lsa` dumps `srvadmin` autologon creds from SQL01's registry (srvadmin is local admin domain-wide) → RDP to MS01 where `pramirez` (Tier I Server Admins, has DCSync rights) is logged in → Rubeus extracts/imports `pramirez`'s TGT (pass-the-ticket) → Mimikatz `lsadump::dcsync` against Administrator → full domain compromise, confirmed via CrackMapExec pass-the-hash and NTDS dump via secretsdump.
+Demonstrates how to narrate a multi-step compromise for a report: Responder captures an NTLMv2 hash for user `bsmith` -> cracked offline with Hashcat -> BloodHound.py enumeration reveals SPN accounts -> targeted Kerberoasting (`GetUserSPNs.py -request-user`) against `mssqlsvc` (local admin on SQL01) -> hash cracked -> CrackMapExec `--lsa` dumps `srvadmin` autologon creds from SQL01's registry (srvadmin is local admin domain-wide) -> RDP to MS01 where `pramirez` (Tier I Server Admins, has DCSync rights) is logged in -> Rubeus extracts/imports `pramirez`'s TGT (pass-the-ticket) -> Mimikatz `lsadump::dcsync` against Administrator -> full domain compromise, confirmed via CrackMapExec pass-the-hash and NTDS dump via secretsdump.
 
 ### Writing the Executive Summary
-Target reader: the budget holder, zero technical background, short attention span. **Do**: use specific numbers, keep it to 1.5-2 pages, describe what data/access was reached in plain terms, describe the general process failure behind each finding category, optionally estimate remediation effort. **Don't**: name/recommend specific vendors, use acronyms, dwell on low-impact findings, use obscure vocabulary, or reference technical report sections. Map findings to themes (e.g., eight findings → "immature configuration management process") rather than listing them flatly. Word choice matters: "review configuration management processes" instead of "begin documenting" (which implies they've done nothing, risking insult).
+Target reader: the budget holder, zero technical background, short attention span. **Do**: use specific numbers, keep it to 1.5-2 pages, describe what data/access was reached in plain terms, describe the general process failure behind each finding category, optionally estimate remediation effort. **Don't**: name/recommend specific vendors, use acronyms, dwell on low-impact findings, use obscure vocabulary, or reference technical report sections. Map findings to themes (e.g., eight findings -> "immature configuration management process") rather than listing them flatly. Word choice matters: "review configuration management processes" instead of "begin documenting" (which implies they've done nothing, risking insult).
 
 ### Report Structure (full anatomy)
 1. **Executive Summary** (see above).
@@ -106,9 +106,9 @@ Not applicable: this module is reporting/process, not technical exploitation.
 - Redaction: solid black shapes burned into the image file: never pixelate/blur, never rely on CSS/HTML hiding.
 - Finding checklist: Description, Impact, Affected Systems, Recommendation, References, Reproduction Steps/Evidence (+ optional CVE/CVSS/OWASP).
 - Executive Summary checklist: specific numbers, ≤2 pages, plain-language impact, no vendor names/acronyms/jargon, no references to technical sections.
-- Report lifecycle: Draft → client review/call → Final; retest only previously reported findings within a defined time window for post-remediation reports.
+- Report lifecycle: Draft -> client review/call -> Final; retest only previously reported findings within a defined time window for post-remediation reports.
 - Free reporting tools: Ghostwriter, Dradis, WriteHat, VECTR. Paid: AttackForge, PlexTrac, Rootshell Prism.
-- Client comms cadence: start notification → daily stop notification → immediate out-of-band for critical findings/DA → report review meeting → Final delivery.
+- Client comms cadence: start notification -> daily stop notification -> immediate out-of-band for critical findings/DA -> report review meeting -> Final delivery.
 
 ## Related HTB Machines / Labs
 - Module's own Documentation & Reporting Practice Lab (mock Inlanefreight internal pentest, 13 findings to enumerate/exploit/document, using the sample Obsidian notebook + WriteHat/report template).

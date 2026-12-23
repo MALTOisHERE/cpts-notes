@@ -12,13 +12,13 @@ The largest credential-attack module in the path: authentication theory, offline
 Four factors: something you know (password/PIN), something you have (smart card, phone), something you are (biometrics), somewhere you are (geolocation/IP). Authentication ≠ authorization: authentication proves identity; authorization grants permissions after. Stats worth remembering: ~66% password reuse across accounts (Google/Harris 2019), 123456 still most common password in breach data (Panda Security 2025), only 45% of people change a password after a breach notification. **HaveIBeenPwned** checks if an email appears in known breaches.
 
 ### Hashing, salting, cracking theory
-Hashing is one-way (MD5/SHA-256 etc.). **Rainbow tables** = precomputed hash→password maps, defeated by **salting** (random bytes prepended/appended before hashing; salt isn't secret, just unique per password, one extra random byte multiplies the needed table size by 256x). **Brute-force** = 100% effective eventually but slow (crack speed varies wildly by algorithm: millions/sec for MD5, ~10k/sec for a DCC2 hash on the same hardware). **Dictionary attack** = try real/likely passwords from a wordlist (rockyou.txt = 14M+ real leaked passwords from the 2009 RockYou breach, stored unencrypted at the time).
+Hashing is one-way (MD5/SHA-256 etc.). **Rainbow tables** = precomputed hash->password maps, defeated by **salting** (random bytes prepended/appended before hashing; salt isn't secret, just unique per password, one extra random byte multiplies the needed table size by 256x). **Brute-force** = 100% effective eventually but slow (crack speed varies wildly by algorithm: millions/sec for MD5, ~10k/sec for a DCC2 hash on the same hardware). **Dictionary attack** = try real/likely passwords from a wordlist (rockyou.txt = 14M+ real leaked passwords from the 2009 RockYou breach, stored unencrypted at the time).
 
 ### Password mutation psychology
 Users under a password policy still pick predictable patterns: Capitalize first letter, append numbers/year/month, trailing `!`, leetspeak substitutions. Combine a short real-world wordlist (names, pets, hobbies via OSINT) with targeted mutation rules rather than relying on rockyou.txt alone against policy-enforced passwords.
 
 ### Windows credential storage architecture
-- **WinLogon** → **LogonUI** (credential providers, COM/DLL) → **LSASS** (gatekeeper, enforces policy, authenticates, logs to Event Log) → **SAM** (local accounts, `HKLM\SAM`, workgroup-joined) or **Active Directory / NTDS.dit** (domain-joined, on DC).
+- **WinLogon** -> **LogonUI** (credential providers, COM/DLL) -> **LSASS** (gatekeeper, enforces policy, authenticates, logs to Event Log) -> **SAM** (local accounts, `HKLM\SAM`, workgroup-joined) or **Active Directory / NTDS.dit** (domain-joined, on DC).
 - Key LSA authentication package DLLs: `Lsasrv.dll` (negotiates NTLM vs Kerberos), `Msv1_0.dll` (local non-domain logons), `Samsrv.dll` (SAM), `Kerberos.dll`, `Netlogon.dll`, `Ntdsa.dll` (DC only, manages ntds.dit).
 - **SAM** stores local hashes (LM/NTLM), located `%SystemRoot%\system32\config\SAM`, requires SYSTEM to read; **SYSKEY** partially encrypts it with a system-generated key.
 - **Credential Manager / Vault**: per-user encrypted credential storage (`%UserProfile%\...\Vault\` / `...\Credentials\`), two types: Web Credentials (IE/legacy Edge) and Windows Credentials (RDP, domain, network shares, OneDrive). Protected by DPAPI; newer Windows adds Credential Guard (VBS-based master key protection).
@@ -39,7 +39,7 @@ Users under a password policy still pick predictable patterns: Capitalize first 
 TGT obtained first (via password hash or cert), used to request TGS per-service from the KDC. On Linux, tickets live as **ccache** files (`/tmp`, path in `$KRB5CCNAME`) or **keytab** files (principal+key pairs, e.g. `/etc/krb5.keytab` for the computer account, root-only). `kinit`/`klist` manage and inspect Linux tickets; a keytab can be cracked/extracted (KeyTabExtract) for NTLM/AES hashes to feed into PtH or ticket forging.
 
 ### Password policy & management
-A policy covers full lifecycle (creation/storage/management/transmission), not just minimum complexity. Modern standards (NIST SP800-63B) now argue **against** mandatory periodic expiration: it drives predictable incremental changes (`Password01!`→`Password02!`). Blacklist company name/seasons/months/"password"/"welcome" variants regardless of complexity rules. Password managers (cloud: Bitwarden/1Password/LastPass; local: KeePass) use a master-password-derived key (zero-knowledge encryption model); local trades convenience for not trusting a third party. Passwordless alternatives: MFA, FIDO2/WebAuthn (YubiKey), OTP/TOTP, device compliance enforcement.
+A policy covers full lifecycle (creation/storage/management/transmission), not just minimum complexity. Modern standards (NIST SP800-63B) now argue **against** mandatory periodic expiration: it drives predictable incremental changes (`Password01!`->`Password02!`). Blacklist company name/seasons/months/"password"/"welcome" variants regardless of complexity rules. Password managers (cloud: Bitwarden/1Password/LastPass; local: KeePass) use a master-password-derived key (zero-knowledge encryption model); local trades convenience for not trusting a third party. Passwordless alternatives: MFA, FIDO2/WebAuthn (YubiKey), OTP/TOTP, device compliance enforcement.
 
 ## Tools & Commands
 Official module cheatsheet + section commands, reproduced for exam reference:
@@ -270,27 +270,27 @@ pywhisker --dc-ip <ip> -d <domain> -u <user> -p <pass> --target <victim> --actio
 ```
 
 ## Enumeration
-Build target-specific wordlists before brute-forcing: `cewl` (site-scraped keywords), `username-anarchy` (name → username formats), `Kerbrute userenum` (confirm valid AD usernames before spraying), OSINT (employee names/social media/Google dorks for username conventions like `firstinitiallastname`).
+Build target-specific wordlists before brute-forcing: `cewl` (site-scraped keywords), `username-anarchy` (name -> username formats), `Kerbrute userenum` (confirm valid AD usernames before spraying), OSINT (employee names/social media/Google dorks for username conventions like `firstinitiallastname`).
 
 ## Exploitation / Technique Walkthrough
 
-### Generic remote → local → crack → lateral chain
+### Generic remote -> local -> crack -> lateral chain
 1. Build/refine wordlists (cewl + username-anarchy + hashcat rules), confirm valid usernames (Kerbrute) before any lockout-risking spray.
 2. Attack a remote service (NetExec/Hydra/msf `smb_login`) with spray-not-bruteforce discipline.
-3. On success, dump local creds: SAM/SECURITY/SYSTEM hives (reg.exe save → secretsdump.py), LSASS (comsvcs.dll MiniDump → pypykatz), Credential Manager (cmdkey/mimikatz sekurlsa::credman), or on a DC: NTDS.dit (VSS copy → secretsdump.py, or one-shot `netexec ... -M ntdsutil`).
+3. On success, dump local creds: SAM/SECURITY/SYSTEM hives (reg.exe save -> secretsdump.py), LSASS (comsvcs.dll MiniDump -> pypykatz), Credential Manager (cmdkey/mimikatz sekurlsa::credman), or on a DC: NTDS.dit (VSS copy -> secretsdump.py, or one-shot `netexec ... -M ntdsutil`).
 4. Credential-hunt broadly: filesystem (findstr/LaZagne on Windows; find/grep loops + LaZagne/mimipenguin on Linux), network shares (Snaffler/PowerHuntShares/MANSPIDER/NetExec --spider), and captured traffic (Wireshark/Pcredz).
 5. Crack captured hashes offline (Hashcat/John, correct `-m`/format first).
 6. Move laterally with whatever is fastest: cracked plaintext, PtH (hash alone), PtT (stolen/forged Kerberos ticket), or PtC (certificate via ADCS/Shadow Credentials): escalating toward Domain Admin / DCSync.
 
 ### Skills Assessment scenario (Credential Theft Shuffle)
-Sean Metcalf's "Credential Theft Shuffle": initial access (often phishing) → local admin → LSASS/hash extraction (Mimikatz) → lateral movement via PtH/NetExec → privilege escalation to Domain Admin / DCSync. HTB's assessment: password reuse (`Texas123!@#`) gets initial foothold on an externally-reachable DMZ host; pivot (SSH SOCKS proxy via `ssh -D`, proxychains) into an internal-only subnet (JUMP01/FILE01/DC01) to reach the domain controller.
+Sean Metcalf's "Credential Theft Shuffle": initial access (often phishing) -> local admin -> LSASS/hash extraction (Mimikatz) -> lateral movement via PtH/NetExec -> privilege escalation to Domain Admin / DCSync. HTB's assessment: password reuse (`Texas123!@#`) gets initial foothold on an externally-reachable DMZ host; pivot (SSH SOCKS proxy via `ssh -D`, proxychains) into an internal-only subnet (JUMP01/FILE01/DC01) to reach the domain controller.
 
 ## Privilege Escalation Notes
 Dumping SAM/NTDS.dit/LSASS requires existing local admin/SYSTEM: these are credential-harvesting techniques for **lateral movement**, not the initial privesc itself (see **Linux Privilege Escalation** (25) / **Windows Privilege Escalation** (26) for that). `steal_token`-style privilege acquisition from Module 9 pairs naturally with the PtH/PtT techniques here once a foothold exists.
 
 ## Cheat Sheet / Quick Reference
 - Identify hash type before cracking: wrong `-m`/format wastes hours (`hashid`, format clues from context).
-- Prefer spraying (1 password → many users) over brute force (many passwords → 1 user) to avoid lockouts.
+- Prefer spraying (1 password -> many users) over brute force (many passwords -> 1 user) to avoid lockouts.
 - `secretsdump.py` and `netexec --sam/--lsa/--ntds` are the fastest remote hash-dump paths once admin creds are in hand.
 - PtH/PtT/PtC let you skip cracking entirely when a hash, ticket, or cert is already in hand.
 - DCC2 hashes are ~800x slower to crack than NTLM and cannot be used for PtH: don't expect to crack a strong domain-cached password in a normal assessment window.
@@ -298,8 +298,8 @@ Dumping SAM/NTDS.dit/LSASS requires existing local admin/SYSTEM: these are crede
 - On a Linux AD-integration host, keytabs/ccache files under root-only or user-only permissions are high-value: `find ... *keytab*` and `/tmp/krb5cc_*` are the first places to check.
 
 ## Related HTB Machines / Labs
-- Module's own Skills Assessment (Nexura LLC / Betty Jayde scenario) exercises the full chain: password reuse → DMZ foothold → SSH SOCKS pivot → internal AD compromise.
-- PtH/PtT/PtC labs use a two-host MS01→DC01 lab environment matching the Active Directory Enumeration & Attacks (13) module's scenarios.
+- Module's own Skills Assessment (Nexura LLC / Betty Jayde scenario) exercises the full chain: password reuse -> DMZ foothold -> SSH SOCKS pivot -> internal AD compromise.
+- PtH/PtT/PtC labs use a two-host MS01->DC01 lab environment matching the Active Directory Enumeration & Attacks (13) module's scenarios.
 
 ## Gotchas & Lessons Learned
 - Account lockout policies make brute force risky in real engagements: always check policy and prefer spraying with long intervals; document any lockouts caused. (Note: HTB states that as of this writing, a default Windows domain GPO does NOT enforce account lockout, don't assume this holds for every real client.)

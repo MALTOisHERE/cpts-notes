@@ -32,8 +32,8 @@ On the **same subnet**, Nmap's `-sn` (ping sweep) actually uses **ARP** requests
 `auth`, `broadcast`, `brute`, `default` (= `-sC`), `discovery`, `dos`, `exploit`, `external`, `fuzzer`, `intrusive`, `malware`, `safe`, `version`, `vuln`.
 
 ### Dropped vs rejected packets (how to tell a firewall is there)
-- **Dropped**: no response at all → Nmap reports `filtered` (after `--max-retries`, default 10, times out).
-- **Rejected**: explicit response → TCP gets back an RST; ICMP gets an error code such as Net/Host/Port/Proto Unreachable or *Prohibited variants.
+- **Dropped**: no response at all -> Nmap reports `filtered` (after `--max-retries`, default 10, times out).
+- **Rejected**: explicit response -> TCP gets back an RST; ICMP gets an error code such as Net/Host/Port/Proto Unreachable or *Prohibited variants.
 - **ACK scan (`-sA`) trick**: sends only an ACK (no full handshake attempt), which many stateless/simple firewalls pass through since it looks like an established connection's reply. If you get RST back, the port is **unfiltered** (reachable, but can't tell open/closed); no response/ICMP error = filtered. Very useful for mapping firewall rules even when you can't tell real port state.
 - **Source port trick**: some firewalls trust specific source ports (e.g. 53/DNS) more than others: `nmap --source-port 53 -p<port> <target>` (or `ncat --source-port 53 <target> <port>` to manually confirm) can slip past weak rulesets that don't filter traffic appearing to originate from DNS.
 - **Decoys (`-D RND:5`)**: inserts N randomized source IPs around your real one in the packet headers sent, to obscure which one is the real attacker among a noisy set: only works well if the decoy IPs are actually alive (dead decoys can trigger SYN-flood protections and block the real host's traffic too). Combine with `-S <spoofed-ip> -e <iface>` to manually set a specific source IP instead of random ones.

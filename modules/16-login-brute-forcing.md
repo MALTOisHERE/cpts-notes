@@ -8,14 +8,14 @@ Brute forcing is trial-and-error credential guessing against an authentication m
 
 ## Key Concepts
 - **Factors affecting brute-force feasibility**: password/key complexity, attacker's available computational power, and defensive controls (lockout policy, rate limiting, CAPTCHA, MFA) in place.
-- **6-step brute-force loop**: Start → Generate Possible Combination → Apply Combination → Check if Successful → Access Granted (success) / repeat (failure) → End.
+- **6-step brute-force loop**: Start -> Generate Possible Combination -> Apply Combination -> Check if Successful -> Access Granted (success) / repeat (failure) -> End.
 - **Brute-force taxonomy** (what to use when):
   - *Simple brute force*: try every character combination; use when nothing is known about the password.
   - *Dictionary attack*: precompiled common-password list; use when the password is likely weak/common.
-  - *Hybrid attack*: dictionary + brute-force mutation (append numbers/symbols, increment years); use when passwords are "common word + tweak," e.g. forced periodic password changes that breed patterns like `Summer2023` → `Summer2023!` → `Summer2024`.
+  - *Hybrid attack*: dictionary + brute-force mutation (append numbers/symbols, increment years); use when passwords are "common word + tweak," e.g. forced periodic password changes that breed patterns like `Summer2023` -> `Summer2023!` -> `Summer2024`.
   - *Credential stuffing*: replay leaked username:password pairs from one breach against other, unrelated services; relies entirely on password reuse. Automated, often mimics normal user behavior to dodge detection.
   - *Password spraying*: a few common passwords tried across MANY usernames (not many passwords against one account); use specifically to avoid per-account lockout thresholds.
-  - *Rainbow table attack*: precomputed hash→plaintext tables; use for offline hash cracking at scale (storage-for-speed tradeoff).
+  - *Rainbow table attack*: precomputed hash->plaintext tables; use for offline hash cracking at scale (storage-for-speed tradeoff).
   - *Reverse brute force*: one known/confirmed-valid password tried against many different usernames; distinct from spraying in that the password is already known to work somewhere (e.g. from a previous breach), not just "commonly used."
   - *Distributed brute force*: split work across multiple machines/GPUs to parallelize; use when a single host's compute isn't enough for a complex target.
 - **The math**: possible combinations = (character set size)^(password length). A 6-char lowercase-only password = 26^6 ≈ 308M combos; 8-char lowercase = 26^8 ≈ 208B; 8-char mixed-case = 52^8 ≈ 53.5T; 12-char full ASCII = 94^12 ≈ 4.76×10^23. Cracking time scales with both search-space size and attacker hardware: a basic computer (~1M guesses/sec) needs ~6.92 years for an 8-char alphanumeric password, while a supercomputer (~1T guesses/sec) still needs ~15,000 years for a 12-char full-ASCII password. This is why length matters more than raw complexity past a point, and why default/weak passwords are "low-hanging fruit" that skip the math entirely.
@@ -152,12 +152,12 @@ Not directly applicable: this module is about gaining initial authenticated acce
 - A 4-digit PIN (10,000 combos) or weak numeric ID is trivially brute-forceable with a simple `for` loop: don't over-tool simple cases.
 - Pre-filter wordlists against the known password policy with chained `grep -E` commands: saves huge amounts of wasted attempts (can cut a 10k list to under 100 entries).
 - Hydra's `http-post-form` module needs an exact failure (`F=`) or success (`S=`) string/status to distinguish outcomes: get this right (verify manually first) or every attempt looks like a failure/success.
-- Username Anarchy + CUPP is the targeted-attack combo: real name → likely usernames, OSINT profile → likely passwords, then `grep`-filter the password list against any known policy before running Hydra.
+- Username Anarchy + CUPP is the targeted-attack combo: real name -> likely usernames, OSINT profile -> likely passwords, then `grep`-filter the password list against any known policy before running Hydra.
 - After cracking one service, pivot inside the session (`netstat -tulpn`, `nmap localhost`) to find other brute-forceable services rather than assuming the job is done.
 
 ## Related HTB Machines / Labs
 - Module's own two-part Skills Assessment: Part 1 brute-forces a login to obtain a username; Part 2 uses that username to brute-force a second target instance.
-- The in-module SSH→FTP pivot exercise (Medusa SSH crack → `netstat`/`nmap` discovery → Medusa FTP crack → flag retrieval) mirrors real multi-service lateral movement.
+- The in-module SSH->FTP pivot exercise (Medusa SSH crack -> `netstat`/`nmap` discovery -> Medusa FTP crack -> flag retrieval) mirrors real multi-service lateral movement.
 
 ## Gotchas & Lessons Learned
 - Account lockout policies make blind brute forcing risky on real engagements: always confirm lockout threshold and prefer spraying with long delays; document any lockouts caused.

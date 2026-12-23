@@ -188,7 +188,7 @@ Start broad then narrow: `whoami /priv` and `/groups` first (flag SeImpersonate,
 ## Exploitation / Technique Walkthrough
 
 ### SeImpersonate / SeAssignPrimaryToken (Potato attacks)
-Classic chain: MSSQL foothold via `xp_cmdshell` → service account has SeImpersonatePrivilege → JuicyPotato abuses COM/NTLM relay to coerce a SYSTEM token, spawning a SYSTEM process. On Server 2019/Win10 1809+, JuicyPotato is patched; use PrintSpoofer or RoguePotato instead (same end result).
+Classic chain: MSSQL foothold via `xp_cmdshell` -> service account has SeImpersonatePrivilege -> JuicyPotato abuses COM/NTLM relay to coerce a SYSTEM token, spawning a SYSTEM process. On Server 2019/Win10 1809+, JuicyPotato is patched; use PrintSpoofer or RoguePotato instead (same end result).
 
 ### SeDebugPrivilege
 Enabled via GPO on some hosts. Dump LSASS via procdump (`-ma lsass.exe`) and parse offline with Mimikatz `sekurlsa::minidump` + `sekurlsa::logonpasswords` to recover NTLM hashes/plaintext creds. Alternative: Task Manager "Create dump file" over RDP. A PoC technique abuses child-process token inheritance targeting `winlogon.exe`.
@@ -203,7 +203,7 @@ SeBackup + SeRestore bypass file ACLs entirely for read/write. Techniques:
 - `Copy-FileSeBackupPrivilege` (via SeBackupPrivilegeCmdLets.dll) or built-in `robocopy /B` copy files normally inaccessible.
 
 ### DnsAdmins
-On a DC, DNS service runs as SYSTEM. `dnscmd.exe /config /serverlevelplugindll` loads an arbitrary DLL (e.g. msfvenom-generated `adduser.dll` or mimilib.dll) into the DNS service process; `sc stop/start dns` triggers the load → SYSTEM code exec, can add a user to Domain Admins. Check `sc.exe sdshow DNS` for service-control permission first. Clean up the registry key afterward.
+On a DC, DNS service runs as SYSTEM. `dnscmd.exe /config /serverlevelplugindll` loads an arbitrary DLL (e.g. msfvenom-generated `adduser.dll` or mimilib.dll) into the DNS service process; `sc stop/start dns` triggers the load -> SYSTEM code exec, can add a user to Domain Admins. Check `sc.exe sdshow DNS` for service-control permission first. Clean up the registry key afterward.
 
 ### Hyper-V Administrators
 Can clone/export running VMs including DCs: extract NTDS.dit from the clone with no detection on the source. Historical CVE-2018-0952/CVE-2019-0841 abused vmms.exe hard-link handling to restore file permissions (patched March 2020).
@@ -212,7 +212,7 @@ Can clone/export running VMs including DCs: extract NTDS.dit from the clone with
 SeLoadDriverPrivilege allows loading arbitrary (even unsigned) kernel drivers. Classic PoC: Capcom.sys (signed, vulnerable, allows arbitrary code exec in kernel context) loaded via a crafted `HKCU\System\CurrentControlSet\CAPCOM` registry key and `ExploitCapcom.exe`. Not exploitable since Windows 10 1803 (blocks HKCU-based driver registration).
 
 ### Server Operators
-Can start/stop/reconfigure any local service. `sc config <service> binPath= "cmd /c net localgroup Administrators <user> /add"` then `sc start`: even if the service fails to start, the binPath command still runs, adding a local admin (often directly on a DC → domain-reaching impact via `secretsdump.py -just-dc-user`).
+Can start/stop/reconfigure any local service. `sc config <service> binPath= "cmd /c net localgroup Administrators <user> /add"` then `sc start`: even if the service fails to start, the binPath command still runs, adding a local admin (often directly on a DC -> domain-reaching impact via `secretsdump.py -just-dc-user`).
 
 ### UAC Bypass
 UAC Admin Approval Mode splits tokens into medium/high integrity; several GPO settings (`EnableLUA`, `ConsentPromptBehaviorAdmin`) control strictness. UACMe catalogs dozens of numbered bypass techniques keyed to OS build. Example: technique #54 abuses a DLL search-order flaw in 32-bit `SystemPropertiesAdvanced.exe` (missing `srrstr.dll`): drop a malicious DLL into a writable `WindowsApps`-type folder, then launch the auto-elevating binary from SysWOW64 to get an elevated shell without a UAC prompt.
@@ -228,7 +228,7 @@ UAC Admin Approval Mode splits tokens into medium/high integrity; several GPO se
 Maintain a mental map of patch-to-CVE: MS08-067/MS17-010 (EternalBlue, usable locally via loopback if SMB is firewalled outbound), ALPC Task Scheduler 0-day, CVE-2021-36934 (HiveNightmare/SeriousSam, any-user-readable SAM via VSS shadow copy + `secretsdump.py -sam -system -security local`), CVE-2021-1675/34527 (PrintNightmare, `Invoke-Nightmare` adds a local admin), CVE-2020-0668 (arbitrary file move via Service Tracing `MaxFileSize`, chainable with Mozilla Maintenance Service binary swap for a SYSTEM Meterpreter session). Always cross-reference `wmic qfe`/`Get-Hotfix` output against KB numbers before attempting.
 
 ### Citrix / Restricted Desktop Breakout
-Methodology: reach a Dialog Box (via Save/Open in Paint, Notepad, etc.) → use the UNC-path trick (`\\ip\c$\users\...` or `\\attacker\share`) to bypass File Explorer path restrictions → execute a binary from the dialog (right-click → Open) to pop `cmd.exe` → escalate using standard techniques (AlwaysInstallElevated, UAC bypass). SCF/.lnk abuse (IconFile UNC path) can also capture NTLMv2 hashes from other users browsing a share.
+Methodology: reach a Dialog Box (via Save/Open in Paint, Notepad, etc.) -> use the UNC-path trick (`\\ip\c$\users\...` or `\\attacker\share`) to bypass File Explorer path restrictions -> execute a binary from the dialog (right-click -> Open) to pop `cmd.exe` -> escalate using standard techniques (AlwaysInstallElevated, UAC bypass). SCF/.lnk abuse (IconFile UNC path) can also capture NTLMv2 hashes from other users browsing a share.
 
 ### Pillaging
 Beyond local privesc: mine installed apps (mRemoteNG `confCons.xml` with hardcoded master password `mR3m`, decrypt via `mremoteng_decrypt.py`), steal IM/session cookies (Slack `d` cookie via Firefox `cookies.sqlite` or SharpChromium+DPAPI), monitor the clipboard (`Invoke-ClipboardLogger`), and attack backup systems (restic repositories, initialize/backup/restore workflow, VSS snapshot of locked files).
@@ -241,7 +241,7 @@ Priority check order on a fresh low-priv shell:
 1. `whoami /priv` / `/groups`: any of SeImpersonate, SeBackup, SeDebug, SeTakeOwnership, SeLoadDriver, or powerful group membership is an instant path.
 2. AlwaysInstallElevated registry keys (both HKCU and HKLM must be 0x1).
 3. Service/registry/scheduled-task weak permissions (accesschk sweep).
-4. Missing patches → kernel exploit (check against Windows-Exploit-Suggester/Watson/WES-NG).
+4. Missing patches -> kernel exploit (check against Windows-Exploit-Suggester/Watson/WES-NG).
 5. Credential hunting (configs, registry, saved sessions, clipboard, process command lines): often faster than exploit-hunting and yields reusable creds across the network.
 6. If GUI/RDP access to a restricted desktop: dialog-box breakout before anything else.
 
@@ -259,7 +259,7 @@ Priority check order on a fresh low-priv shell:
 - Windows-Exploit-Suggester / Sherlock for legacy-OS kernel exploit shortlisting.
 
 ## Related HTB Machines / Labs
-- Module's own skills-assessment targets (Part I: command injection → credential discovery → SYSTEM; Part II: Windows 10 gold-image review as a no-admin standard user).
+- Module's own skills-assessment targets (Part I: command injection -> credential discovery -> SYSTEM; Part II: Windows 10 gold-image review as a no-admin standard user).
 - Server 2008 case-study target (MS10-092 Task Scheduler XML).
 - Windows 7 case-study target (MS16-032 Secondary Logon).
 - Potato-style HTB boxes (any MSSQL/xp_cmdshell foothold box) for SeImpersonate practice.

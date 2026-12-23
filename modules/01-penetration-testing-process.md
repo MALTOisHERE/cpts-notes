@@ -4,7 +4,7 @@ description: "CPTS field notes for HTB Academy module 01, Penetration Testing Pr
 ---
 
 ## Overview
-Foundational module for the whole CPTS path. Covers what a pentest is, the legal/contractual framework around it, and the end-to-end process (pre-engagement → info gathering → vuln assessment → exploitation → post-exploitation → lateral movement → PoC/reporting → post-engagement). Exam-relevant for process/terminology questions and report-writing judgment calls, not commands.
+Foundational module for the whole CPTS path. Covers what a pentest is, the legal/contractual framework around it, and the end-to-end process (pre-engagement -> info gathering -> vuln assessment -> exploitation -> post-exploitation -> lateral movement -> PoC/reporting -> post-engagement). Exam-relevant for process/terminology questions and report-writing judgment calls, not commands.
 
 ## Key Concepts
 
@@ -48,7 +48,7 @@ Note: these stages are **iterative/circular**, not a strict linear checklist: yo
 ### Pre-Engagement details
 - **NDA types**: Unilateral (one-way), Bilateral (both parties, most common for pentest work), Multilateral (3+ parties, e.g. shared/cooperative networks).
 - **Who can authorize a test**: typically CEO/CTO/CISO/CSO/CRO/CIO, VP/Director of IT or InfoSec, Audit Manager: must confirm signatory authority before testing.
-- **Key documents** (in creation order): NDA → Scoping Questionnaire → Scoping Document → Pentest Proposal / Contract / **SoW** (Scope of Work) → **RoE** (Rules of Engagement) → Contractor's Agreement (physical assessments) → Reports. All should be reviewed by a lawyer.
+- **Key documents** (in creation order): NDA -> Scoping Questionnaire -> Scoping Document -> Pentest Proposal / Contract / **SoW** (Scope of Work) -> **RoE** (Rules of Engagement) -> Contractor's Agreement (physical assessments) -> Reports. All should be reviewed by a lawyer.
 - **Scoping questionnaire** should capture: assessment type(s) wanted, # live hosts/IPs/CIDRs, # domains/subdomains, # wireless SSIDs, # web/mobile apps + auth roles, phishing target count/source, physical site count, red-team objective/exclusions, AD assessment needed?, anonymous vs. standard domain user start, NAC bypass needed?, info-disclosure level (black/grey/white box), evasiveness level.
 - **Contract checklist items**: NDA, Goals, Scope, Penetration Testing Type, Methodologies (OSSTMM/OWASP/etc.), Testing Locations, Time Estimation, Third Parties (need their written consent too, e.g. cloud/hosting providers), Evasive Testing, Risks, Scope Limitations & Restrictions, Information Handling (HIPAA/PCI/etc.), Contact Information, Lines of Communication, Reporting, Payment Terms.
 - **RoE (Rules of Engagement) checklist**: Introduction, Contractor, Penetration Testers, Contact Info, Purpose, Goals, Scope (IPs/domains/URLs/CIDRs), Lines of Communication, Time Estimation, Time of Day to Test, Pentest Type, Pentest Locations, Methodologies, Objectives/Flags, Evidence Handling, System Backups, Information Handling, Incident Handling & Reporting, Status Meetings, Reporting, Retesting, Disclaimers & Limitation of Liability, Permission to Test.
@@ -92,7 +92,7 @@ Documents/scripts proving a vuln is real and reproducible. Prefer explaining the
 - **Cleanup**: remove uploaded tools/scripts, revert config changes; document anything that *can't* be cleaned up (in report appendices) so client can correlate with their own alerts.
 - **Report structure** should include: attack chain narrative, executive summary, detailed findings (risk rating, impact, remediation, references), reproduction steps, short/medium/long-term recommendations, appendices (scope, OSINT, cracked passwords, ports/services, compromised hosts/accounts, file transfers, AD analysis, supplementary scan data).
 - **Report Review Meeting**: walk through findings with client, not a read-aloud of the whole doc.
-- **Deliverable Acceptance**: DRAFT report → client feedback → FINAL report.
+- **Deliverable Acceptance**: DRAFT report -> client feedback -> FINAL report.
 - **Post-Remediation Testing**: retest findings, issue before/after status table (Remediated / Not Remediated).
 - **Role boundaries**: testers give remediation *advice*, never implement fixes/patches themselves (maintains independence/avoids conflict of interest).
 - **Data Retention**: encrypt at rest, follow contract/RoE terms, wipe tester systems after close-out; PCI DSS guidance says retain evidence per local law / client request terms.
@@ -124,8 +124,8 @@ Not applicable: conceptual only.
 Not applicable: conceptual only (see Post-Exploitation section above for where privesc fits in the overall process).
 
 ## Cheat Sheet / Quick Reference
-- Pentest stages: **Pre-Engagement → Info Gathering → Vuln Assessment → Exploitation → Post-Exploitation → Lateral Movement → PoC → Post-Engagement** (iterative, not linear).
-- Document order: NDA → Scoping Questionnaire → Scoping Doc → SoW/Contract → RoE → Reports.
+- Pentest stages: **Pre-Engagement -> Info Gathering -> Vuln Assessment -> Exploitation -> Post-Exploitation -> Lateral Movement -> PoC -> Post-Engagement** (iterative, not linear).
+- Document order: NDA -> Scoping Questionnaire -> Scoping Doc -> SoW/Contract -> RoE -> Reports.
 - Black/Grey/White box = info given. Evasive/Hybrid/Non-evasive = stealth required.
 - Never patch/fix anything yourself as the tester: advice only.
 - Report = Exec Summary + Findings (risk, impact, repro steps, remediation) + Appendices.
