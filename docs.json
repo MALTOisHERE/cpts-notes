@@ -7,6 +7,7 @@
     "light": "/logo/cpts-light.png",
     "dark": "/logo/cpts-dark.png"
   },
+  "favicon": "/logo/favicon.png",
   "colors": {
     "primary": "#4C7500",
     "light": "#9FEF00",
