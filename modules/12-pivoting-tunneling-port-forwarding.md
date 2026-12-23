@@ -49,7 +49,7 @@ ssh -L 1234:localhost:3306 -L 8080:localhost:80 ubuntu@<target-ip>  # forward mu
 ssh -D 9050 ubuntu@<target-ip>                                  # open a SOCKS proxy over SSH
 tail -4 /etc/proxychains.conf                                    # confirm "socks4 127.0.0.1 9050" is set
 proxychains nmap -v -sn 172.16.5.1-200                           # ping sweep through the proxy
-proxychains nmap -v -Pn -sT 172.16.5.19                          # port scan through the proxy (-Pn: skip host discovery, -sT: full TCP connect only — proxychains can't handle partial/half-open packets)
+proxychains nmap -v -Pn -sT 172.16.5.19                          # port scan through the proxy (-Pn: skip host discovery, -sT: full TCP connect only - proxychains can't handle partial/half-open packets)
 proxychains msfconsole                                           # route ALL Metasploit traffic through the proxy
 msf6 > search rdp_scanner                                        # e.g. auxiliary/scanner/rdp/rdp_scanner to fingerprint RDP through the proxy
 proxychains xfreerdp /v:<target-ip> /u:victor /p:pass@123        # RDP through the proxy

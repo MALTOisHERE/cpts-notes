@@ -87,7 +87,7 @@ Alternative: **Censys** (more powerful filtering, needs free registration, API a
 ### Fingerprinting (tech stack identification)
 Goal: identify exact server software/versions/frameworks/CMS to target known exploits and spot misconfigs/outdated software. Techniques: banner grabbing, HTTP header analysis (`Server`, `X-Powered-By`), probing for distinctive error responses, page-content analysis (copyright footers, generator meta tags).
 ```bash
-curl -I <target>                     # Headers only — reveals Server banner, redirects, X-Redirect-By, wp-json links (= WordPress tell)
+curl -I <target>                     # Headers only - reveals Server banner, redirects, X-Redirect-By, wp-json links (= WordPress tell)
 wafw00f <target>                     # Detect WAF presence/vendor BEFORE further probing (e.g. "behind Wordfence (Defiant) WAF")
 nikto -h <target> -Tuning b          # -Tuning b = Software Identification modules only (fast fingerprint pass)
 ```
@@ -184,7 +184,7 @@ gobuster vhost -u http://192.0.2.1 -w hostnames.txt --append-domain
 # Certificate Transparency
 curl -s "https://crt.sh/?q=%.example.com&output=json" | jq -r '.[].name_value' | sed 's/\*\.//g' | sort -u
 
-# Web crawling (Scrapy spider — extracts links, filters interesting extensions, skips mailto:)
+# Web crawling (Scrapy spider - extracts links, filters interesting extensions, skips mailto:)
 # see cheatsheet's ExampleSpider class pattern: response.css('a::attr(href)').getall(), response.follow(link, callback=self.parse)
 
 # Analyzing scraped JSON output for file types of interest

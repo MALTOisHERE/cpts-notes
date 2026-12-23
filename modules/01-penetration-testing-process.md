@@ -111,7 +111,7 @@ Documents/scripts proving a vuln is real and reproducible. Prefer explaining the
 
 ## Tools & Commands
 ```
-(none — this module is process/methodology only, no hands-on tooling)
+(none - this module is process/methodology only, no hands-on tooling)
 ```
 
 ## Enumeration
