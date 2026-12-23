@@ -1,6 +1,20 @@
 # CPTS Field Notes
 
+<p align="center">
+  <img src="images/cpts-badge.png" alt="HTB CPTS badge" width="160" />
+</p>
+
 Condensed, hands-on notes for every module in the Hack The Box Academy "Penetration Tester" (CPTS) certification path. Each module file was built by reading the module's full section text directly, not just the official cheatsheet, and distilling it into exam-ready notes with exact commands and syntax preserved.
+
+## What's in this repo
+
+- **`modules/`** - the 28 note files, one per HTB Academy CPTS module. Every file follows the same structure: Overview, Key Concepts, Tools & Commands, Enumeration, Exploitation / Technique Walkthrough, Privilege Escalation Notes, Cheat Sheet / Quick Reference, Related HTB Machines / Labs, and Gotchas & Lessons Learned.
+- **`docs.json`** - config for the hosted [Mintlify](https://mintlify.com) site: navigation, theme, colors, logo, and the MCP/AI-agent-facing settings described below.
+- **`index.md`** - the hosted site's landing page (the Mintlify-facing twin of this README).
+- **`logo/`, `images/`** - branding assets used by the hosted site and this README.
+- **`LICENSE`** - MIT.
+
+The notes are plain Markdown, no build step, no generated output committed anywhere: what you see in `modules/` is exactly what both GitHub and the hosted site render.
 
 ## How to use this
 
