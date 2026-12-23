@@ -4,15 +4,15 @@ description: "CPTS field notes for HTB Academy module 03, Network Enumeration wi
 ---
 
 ## Overview
-Teaches Nmap in depth: host discovery, port scanning (TCP/UDP, SYN/connect/ACK), service/version detection, the Nmap Scripting Engine (NSE), saving output, performance tuning, and firewall/IDS/IPS evasion techniques (decoys, fragmentation, spoofing, timing). Enumeration is framed as THE critical skill of a pentest -- tools only help if you understand what the target services actually do and why a scan result looks the way it does (e.g. a "closed" vs "filtered" port can hide an opportunity if you don't dig deeper manually).
+Teaches Nmap in depth: host discovery, port scanning (TCP/UDP, SYN/connect/ACK), service/version detection, the Nmap Scripting Engine (NSE), saving output, performance tuning, and firewall/IDS/IPS evasion techniques (decoys, fragmentation, spoofing, timing). Enumeration is framed as THE critical skill of a pentest - tools only help if you understand what the target services actually do and why a scan result looks the way it does (e.g. a "closed" vs "filtered" port can hide an opportunity if you don't dig deeper manually).
 
 ## Key Concepts
 - Enumeration > blind tool-running: understand protocols/services, don't just trust default scan output. A port a scanner calls "closed" might still be interesting; "filtered"/"open|filtered" need manual follow-up.
-- TCP 3-way handshake (SYN/SYN-ACK/ACK) underlies `-sS` (SYN "half-open" scan, stealthier, needs root) vs `-sT` (full TCP connect scan, no root needed) vs `-sA` (ACK scan -- used to map firewall rulesets, not to find open ports directly).
-- UDP scanning (`-sU`) is slow and unreliable (no handshake, relies on ICMP port-unreachable to infer closed ports) -- combine with `-sV` and patience, and reduce port scope.
-- Host discovery methods: ICMP Echo (`-PE`), ARP ping (local networks, default when scanning same subnet), TCP SYN/ACK ping, UDP ping. `-sn` = ping sweep only (no port scan). `-Pn` = skip host discovery entirely (treat all hosts as up) -- useful when ICMP is blocked.
+- TCP 3-way handshake (SYN/SYN-ACK/ACK) underlies `-sS` (SYN "half-open" scan, stealthier, needs root) vs `-sT` (full TCP connect scan, no root needed) vs `-sA` (ACK scan - used to map firewall rulesets, not to find open ports directly).
+- UDP scanning (`-sU`) is slow and unreliable (no handshake, relies on ICMP port-unreachable to infer closed ports) - combine with `-sV` and patience, and reduce port scope.
+- Host discovery methods: ICMP Echo (`-PE`), ARP ping (local networks, default when scanning same subnet), TCP SYN/ACK ping, UDP ping. `-sn` = ping sweep only (no port scan). `-Pn` = skip host discovery entirely (treat all hosts as up) - useful when ICMP is blocked.
 - NSE (Nmap Scripting Engine): categories include `default`, `safe`, `intrusive`, `vuln`, `exploit`, `auth`, `discovery`, `brute`. Scripts live under `/usr/share/nmap/scripts/`; find more with `locate scripts/<name>` or `nmap --script-help <name>`.
-- Firewall/IDS evasion: fragmentation, decoys, spoofed source IP/port, choosing slow timing templates, custom MTU -- a real-world engagement decision, not "cheating."
+- Firewall/IDS evasion: fragmentation, decoys, spoofed source IP/port, choosing slow timing templates, custom MTU - a real-world engagement decision, not "cheating."
 - Scan timing templates `-T0`(paranoid) through `-T5`(insane) trade stealth for speed.
 
 ### The 6 possible port states (exam-relevant, know all of them)
@@ -132,9 +132,9 @@ nmap -p- --min-rate=1000 -T4 <target>                  # fast full port scan fir
 
 ## Enumeration
 Typical two-pass workflow used throughout the whole CPTS path:
-1. `nmap -p- --min-rate=1000 -T4 -oN allports.txt <target>` -- find every open port fast.
-2. `nmap -sC -sV -p<found-ports> -oN targeted.txt <target>` -- deep dive only on what's open (scripts + versions).
-3. Manually interact with interesting services (banner grab via `nc`/`openssl s_client`, browse web ports, etc.) -- don't stop at automated output.
+1. `nmap -p- --min-rate=1000 -T4 -oN allports.txt <target>` - find every open port fast.
+2. `nmap -sC -sV -p<found-ports> -oN targeted.txt <target>` - deep dive only on what's open (scripts + versions).
+3. Manually interact with interesting services (banner grab via `nc`/`openssl s_client`, browse web ports, etc.) - don't stop at automated output.
 
 ## Exploitation / Technique Walkthrough
 Not directly applicable: this module is pure recon/enumeration. Found services feed into Footprinting (04), Attacking Common Services (11), and the web modules.
@@ -145,14 +145,14 @@ Not applicable to this module.
 ## Cheat Sheet / Quick Reference
 - Default scan without root = `-sT` (connect scan); with root = `-sS` (SYN scan).
 - `-Pn` when ICMP/ping seems blocked but you suspect the host is up.
-- Always sanity check UDP results (`-sU`) with more time/retries -- false "closed" is common.
-- `-A` is "give me everything" (OS + version + scripts + traceroute) but noisy/slow -- good for a single confirmed interesting host, not a whole /24.
-- Save every scan (`-oA`) -- you'll want to grep/diff them later and reference them in your report.
+- Always sanity check UDP results (`-sU`) with more time/retries - false "closed" is common.
+- `-A` is "give me everything" (OS + version + scripts + traceroute) but noisy/slow - good for a single confirmed interesting host, not a whole /24.
+- Save every scan (`-oA`) - you'll want to grep/diff them later and reference them in your report.
 
 ## Related HTB Machines / Labs
-- Module includes dedicated Firewall/IDS-IPS Evasion labs (Easy/Medium/Hard) -- practice evasion flags (`-D`, `-S`, `-f`, `--mtu`, source port spoofing) against a simulated filtered target.
+- Module includes dedicated Firewall/IDS-IPS Evasion labs (Easy/Medium/Hard) - practice evasion flags (`-D`, `-S`, `-f`, `--mtu`, source port spoofing) against a simulated filtered target.
 
 ## Gotchas & Lessons Learned
-- A tool saying a port is "closed" is not proof there's nothing there -- revisit with different timing/retries/evasion options before ruling a port out.
-- UDP scans need patience; don't skip them just because they're slow -- SNMP/DNS/TFTP misconfigs live here.
+- A tool saying a port is "closed" is not proof there's nothing there - revisit with different timing/retries/evasion options before ruling a port out.
+- UDP scans need patience; don't skip them just because they're slow - SNMP/DNS/TFTP misconfigs live here.
 - Evasion techniques are a real engagement skill (stealthy/hybrid-evasive assessments from Module 1), not just a lab gimmick.

